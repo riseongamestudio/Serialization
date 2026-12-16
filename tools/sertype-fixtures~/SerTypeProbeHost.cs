@@ -1,5 +1,5 @@
 ﻿using System.Collections.Generic;
-using RiseOn.Serializables;
+using RiseOn.Serialization;
 using UnityEngine;
 public class SerTypeProbeHost : MonoBehaviour {
     public SerType selected;

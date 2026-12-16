@@ -1,0 +1,24 @@
+{
+    "name": "RiseOn.Serialization",
+    "rootNamespace": "RiseOn.Serialization",
+    "references": [
+        "GUID:d8e884fd3d4bf744aac955a71f88aa4a"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "ODIN_INSPECTOR"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.nuget.newtonsoft-json",
+            "expression": "",
+            "define": "SERIALIZATION_SUPPORT_NEWTONSOFT"
+        }
+    ],
+    "noEngineReferences": false
+}

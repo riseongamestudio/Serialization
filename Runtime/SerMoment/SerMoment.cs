@@ -3,7 +3,7 @@ using System.Globalization;
 using System.Runtime.Serialization;
 using UnityEngine;
 
-namespace RiseOn.Serializables {
+namespace RiseOn.Serialization {
     /// <summary>
     /// A point in time that Unity can serialize, stored as Unix milliseconds.<br/>
     /// Works like a <see cref="DateTime"/> in UTC+0: arithmetic, comparison, formatting and parsing.<br/>

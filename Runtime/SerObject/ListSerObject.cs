@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
-using RiseOn.Utils;
+using RiseOn.Core;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Serializables {
+namespace RiseOn.Serialization {
     [Serializable]
     [ForwardAttributesTo(nameof(items))]
     public class ListSerObject<TValue> : IList<TValue>, IReadOnlyList<TValue> where TValue : class {

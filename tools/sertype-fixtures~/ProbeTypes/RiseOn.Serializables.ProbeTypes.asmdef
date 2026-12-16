@@ -1,8 +1,0 @@
-{
-  "name": "RiseOn.Serializables.ProbeTypes",
-  "rootNamespace": "RiseOn.Serializables.ProbeTypes",
-  "autoReferenced": false,
-  "defineConstraints": [
-    "ODIN_INSPECTOR"
-  ]
-}

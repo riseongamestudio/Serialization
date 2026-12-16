@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Runtime.Serialization;
-using RiseOn.Utils;
+using RiseOn.Core;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Serializables {
+namespace RiseOn.Serialization {
     [Serializable]
     [DataContract]
     [ForwardAttributesTo(nameof(value))]

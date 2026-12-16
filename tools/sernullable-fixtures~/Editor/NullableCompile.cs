@@ -12,7 +12,7 @@ public static class NullableCompile {
             var result = PlayerBuildInterface.CompilePlayerScripts(new ScriptCompilationSettings {
                 target = target, group = BuildPipeline.GetBuildTargetGroup(target), extraScriptingDefines = new[] { "ODIN_INSPECTOR" }
             }, folder);
-            if (!result.assemblies.Any(path => Path.GetFileName(path) is "RiseOn.Serializables.dll")) throw new Exception("Missing Serializables assembly for " + target);
+            if (!result.assemblies.Any(path => Path.GetFileName(path) is "RiseOn.Serialization.dll")) throw new Exception("Missing Serializables assembly for " + target);
             File.WriteAllLines(folder + "/assemblies.txt", result.assemblies);
         }
     }

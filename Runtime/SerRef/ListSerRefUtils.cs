@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace RiseOn.Serializables {
+namespace RiseOn.Serialization {
     public static class ListSerRefUtils {
         public static ListSerRef<TValue> ToListSerRef<TValue>(this IEnumerable<TValue> source) where TValue : class {
             if (source == null) throw new ArgumentNullException(nameof(source));

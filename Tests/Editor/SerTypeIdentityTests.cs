@@ -7,7 +7,7 @@ using System.Threading;
 using NUnit.Framework;
 using UnityEngine;
 
-namespace RiseOn.Serializables.Tests {
+namespace RiseOn.Serialization.Tests {
     [EditorResources]
     public sealed class SerTypeIdentityTests {
         [Test] public void AssemblyLoadInvalidationDoesNotWaitForAnInFlightResolver() {

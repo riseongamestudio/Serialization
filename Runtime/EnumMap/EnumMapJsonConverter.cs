@@ -1,10 +1,10 @@
-﻿#if SERIALIZABLES_SUPPORT_NEWTONSOFT
+﻿#if SERIALIZATION_SUPPORT_NEWTONSOFT
 using System;
 using System.Globalization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
-namespace RiseOn.Serializables {
+namespace RiseOn.Serialization {
     public partial class EnumMap<TKey, TValue> {
         private const string KeyProperty   = nameof(EnumMapEntry<TKey, TValue>.key);
         private const string NameProperty  = nameof(EnumMapEntry<TKey, TValue>.name);

@@ -5,7 +5,7 @@ using Sirenix.Serialization;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Serializables.Editor {
+namespace RiseOn.Serialization.Editor {
     internal static class SerNullableEditor {
         internal static Rect GetCheckboxRect(Rect field, int indent) {
             return InspectorRects.Whole(new Rect(field.x + indent * 15 - 15, field.y + 1, 9, EditorGUIUtility.singleLineHeight));

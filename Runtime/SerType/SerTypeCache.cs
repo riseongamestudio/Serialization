@@ -7,7 +7,7 @@ using System.Reflection;
 using System.Linq;
 using UnityEngine;
 
-namespace RiseOn.Serializables {
+namespace RiseOn.Serialization {
     internal static class SerTypeCache {
         internal static ConcurrentDictionary<(string, string, string, string), Type> types = new();
 

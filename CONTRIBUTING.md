@@ -1,6 +1,6 @@
-# Contributing to Serializables
+# Contributing to Serialization
 
-Follow the RiseOn revision rules in the pinned UPM tooling. Use Python 3.11+, run `python tools/riseon.py bootstrap`, then run the repository checks from a clean sandbox. Keep public Unity/Odin/Utils APIs only; do not add reflection over Unity, Odin or Utils internals.
+Follow the RiseOn revision rules in the pinned UPM tooling. Use Python 3.11+, run `python -B tools/riseon.py bootstrap`, then run the repository checks from a clean sandbox. Keep public Unity/Odin/Core APIs only; do not add reflection over Unity, Odin or Core internals.
 
 Record behavior and migration in the Unreleased changelog. Keep released changelog facts while translating reader-facing text to English. Preserve package GUIDs and file-byte conventions. Unity verification runs from disposable projects under `D:/Temp` and keeps logs and receipts outside the repository.
 

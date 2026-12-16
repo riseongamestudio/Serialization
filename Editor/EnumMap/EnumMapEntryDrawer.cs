@@ -2,7 +2,7 @@
 using Sirenix.OdinInspector.Editor;
 using UnityEngine;
 
-namespace RiseOn.Serializables.Editor {
+namespace RiseOn.Serialization.Editor {
     internal class EnumMapEntryDrawer<TKey, TValue> : OdinValueDrawer<EnumMapEntry<TKey, TValue>>
         where TKey : struct, Enum {
         protected override void DrawPropertyLayout(GUIContent label) {

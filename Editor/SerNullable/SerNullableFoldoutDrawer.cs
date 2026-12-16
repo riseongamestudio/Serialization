@@ -4,7 +4,7 @@ using Sirenix.OdinInspector.Editor;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Serializables.Editor {
+namespace RiseOn.Serialization.Editor {
     internal sealed class NullableFoldoutAttribute : Attribute { }
 
     // Native value and custom drawers run first; this replaces only the default composite foldout.

@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace RiseOn.Serializables {
+namespace RiseOn.Serialization {
     /// <summary>
     /// Restricts managed references declared as <see cref="ReferenceType"/> or a derived contract, including descendants of the attributed field.<br/>
     /// A nearer matching policy overrides an ancestor policy; inspection never changes existing values.

@@ -12,7 +12,7 @@ using UnityEditor.Build.Reporting;
 using PackageInfo = UnityEditor.PackageManager.PackageInfo;
 using UnityEditor.UnityLinker;
 
-namespace RiseOn.Serializables.Editor {
+namespace RiseOn.Serialization.Editor {
     internal sealed class SerTypeLinker : IUnityLinkerProcessor {
         public int callbackOrder => 0;
 

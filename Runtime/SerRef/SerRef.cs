@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Runtime.Serialization;
-using RiseOn.Utils;
+using RiseOn.Core;
 using UnityEngine;
 
-namespace RiseOn.Serializables {
+namespace RiseOn.Serialization {
     [Serializable]
     [DataContract]
     [ForwardAttributesTo(nameof(value))]
@@ -11,7 +11,7 @@ namespace RiseOn.Serializables {
         : IEquatable<SerRef<TValue>>
         , IEquatable<TValue>
         where TValue : class {
-        [SerializeReference]
+        [Sirenix.OdinInspector.ShowInInspector, SerializeReference]
         [DataMember(Name = nameof(value))]
         internal TValue value;
 

@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Linq;
-using RiseOn.Utils.Editor;
-using RiseOn.Utils.Editor.SearchWindow;
+using RiseOn.Core.Editor;
+using RiseOn.Core.Editor.SearchWindow;
 using Sirenix.OdinInspector;
 using Sirenix.OdinInspector.Editor;
 using Sirenix.Utilities;
@@ -9,7 +9,7 @@ using UnityEditor;
 using UnityEditorInternal;
 using UnityEngine;
 
-namespace RiseOn.Serializables.Editor {
+namespace RiseOn.Serialization.Editor {
     internal sealed class SerTypeDrawer : SerTypeDrawerBase<SerType> {
         protected override Type Contract => typeof(object);
         protected override SerType Identity(SerType value) => value;
@@ -41,19 +41,19 @@ namespace RiseOn.Serializables.Editor {
             var migrations = values.Select(Identity).Where(item => item.IsMissing)
                 .SelectMany(item => SerTypeCatalog.Migrations(item, Contract, Policy)).Distinct().ToArray();
             if (migrations.Length > 0) {
-                if (HelpBoxUtils.Draw("Migration available:\n" + string.Join("\n", migrations.Select(item => item.FullName + " « " + item.Assembly.GetName().Name)),
+                if (HelpBoxUtility.Draw("Migration available:\n" + string.Join("\n", migrations.Select(item => item.FullName + " « " + item.Assembly.GetName().Name)),
                         MessageType.Info, new GUIContent("Migrate"), ValueEntry.IsEditable)) {
                     if (migrations.Length is 1) Migrate(this, migrations[0]);
                     else ChoiceSearchWindow.Open(GUILayoutUtility.GetLastRect(), "Migrate", SerTypeCatalog.Choices(migrations, false), selected => Migrate(this, selected));
                 }
             }
             if (values.Any(item => Resolve(item) != null && !SerTypeCatalog.IsPlayerType(Resolve(item))))
-                HelpBoxUtils.Draw("This type is only available in the Editor. The build will not find it.", MessageType.Warning);
+                HelpBoxUtility.Draw("This type is only available in the Editor. The build will not find it.", MessageType.Warning);
             if (values.Any(item => Resolve(item) != null && !ReferenceTypeFilter.Allows(Resolve(item), Contract, Policy)))
-                HelpBoxUtils.Draw("The stored type is not allowed by the reference type policy. Select a permitted type to replace it.", MessageType.Error);
+                HelpBoxUtility.Draw("The stored type is not allowed by the reference type policy. Select a permitted type to replace it.", MessageType.Error);
             var required = Property.GetAttribute<RequiredAttribute>();
             if (required != null && values.Any(item => Resolve(item) == null))
-                HelpBoxUtils.Draw(string.IsNullOrEmpty(required.ErrorMessage) ? $"{Property.NiceName} is required." : required.ErrorMessage, (MessageType)required.MessageType);
+                HelpBoxUtility.Draw(string.IsNullOrEmpty(required.ErrorMessage) ? $"{Property.NiceName} is required." : required.ErrorMessage, (MessageType)required.MessageType);
 
             var rect = EditorGUILayout.GetControlRect(label != null);
             var serialized = Property.Tree.UnitySerializedObject?.FindProperty(Property.UnityPropertyPath);

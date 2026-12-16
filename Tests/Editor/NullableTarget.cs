@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace RiseOn.Serializables.Tests {
+namespace RiseOn.Serialization.Tests {
     [Serializable] internal class NullableConfiguration {
         public int count;
         public List<int> limits = new();

@@ -1,9 +1,9 @@
 ﻿using System.Runtime.CompilerServices;
 
-[assembly: InternalsVisibleTo("RiseOn.Serializables.Editor")]
-[assembly: InternalsVisibleTo("RiseOn.Serializables.Tests")]
+[assembly: InternalsVisibleTo("RiseOn.Serialization.Editor")]
+[assembly: InternalsVisibleTo("RiseOn.Serialization.Tests")]
 [assembly: InternalsVisibleTo("RiseOn.Ads.Editor")]
-[assembly: InternalsVisibleTo("RiseOn.Serializables.NullableFixtures.Editor")]
+[assembly: InternalsVisibleTo("RiseOn.Serialization.NullableFixtures.Editor")]
 
-[assembly: InternalsVisibleTo("RiseOn.Transitions.Editor")]
-[assembly: InternalsVisibleTo("RiseOn.Transitions.Tests")]
+[assembly: InternalsVisibleTo("RiseOn.Transition.Editor")]
+[assembly: InternalsVisibleTo("RiseOn.Transition.Tests")]

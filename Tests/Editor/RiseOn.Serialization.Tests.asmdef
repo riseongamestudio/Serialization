@@ -1,0 +1,29 @@
+{
+  "name": "RiseOn.Serialization.Tests",
+  "rootNamespace": "RiseOn.Serialization.Tests",
+  "references": [
+    "RiseOn.Serialization",
+    "RiseOn.Serialization.Editor",
+    "RiseOn.Serialization.PlayModeTests",
+    "RiseOn.Core",
+    "RiseOn.Core.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "defineConstraints": [
+    "ODIN_INSPECTOR"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll",
+    "Sirenix.OdinInspector.Attributes.dll",
+    "Sirenix.OdinInspector.Editor.dll",
+    "Sirenix.Utilities.dll",
+    "Sirenix.Utilities.Editor.dll"
+  ]
+}

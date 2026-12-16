@@ -3,15 +3,15 @@ using System.Collections;
 using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
-using RiseOn.Serializables.Editor;
-using RiseOn.Serializables.PlayModeTests;
+using RiseOn.Serialization.Editor;
+using RiseOn.Serialization.PlayModeTests;
 using Sirenix.OdinInspector.Editor;
 using Sirenix.OdinInspector.Editor.Drawers;
 using Sirenix.Utilities.Editor;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Serializables.Tests {
+namespace RiseOn.Serialization.Tests {
     [EditorResources]
     public class SerNullableEditTests {
         [Test] public void PastingStringIntoExplicitNullOverrideUpdatesSemanticValue() {
@@ -351,7 +351,7 @@ namespace RiseOn.Serializables.Tests {
                 Flush(property, () => {
                     wrapper.GetActiveDrawerChain();
                     if (!inherited) wrapper.State.Enabled = false;
-                    if (property.ValueEntry.IsEditable && RiseOn.Serializables.Editor.SerNullableEditor.CanEdit(wrapper)) property.ValueEntry.WeakSmartValue = Clipboard.Paste<string>();
+                    if (property.ValueEntry.IsEditable && RiseOn.Serialization.Editor.SerNullableEditor.CanEdit(wrapper)) property.ValueEntry.WeakSmartValue = Clipboard.Paste<string>();
                 });
                 Assert.That(target.text.isNull, Is.True);
                 Assert.That(target.text.HasValue, Is.EqualTo(!inherited));

@@ -1,0 +1,14 @@
+{
+  "name": "RiseOn.Serialization.PlayModeTests",
+  "rootNamespace": "RiseOn.Serialization.PlayModeTests",
+  "references": [
+    "RiseOn.Serialization"
+  ],
+  "defineConstraints": [
+    "ODIN_INSPECTOR"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false
+}

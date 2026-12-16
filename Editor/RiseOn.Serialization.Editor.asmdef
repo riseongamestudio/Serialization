@@ -1,0 +1,22 @@
+{
+    "name": "RiseOn.Serialization.Editor",
+    "rootNamespace": "RiseOn.Serialization.Editor",
+    "references": [
+        "GUID:d8e884fd3d4bf744aac955a71f88aa4a",
+        "GUID:ec431d2fea78684439205555aab22c1c",
+        "GUID:5a7049af32b040c4e84a250ba84578a7"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "ODIN_INSPECTOR"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

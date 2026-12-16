@@ -1,0 +1,15 @@
+{
+  "name": "RiseOn.Serialization.Probe.Editor",
+  "references": [
+    "RiseOn.Serialization",
+    "RiseOn.Serialization.ProbeTypes",
+    "RiseOn.Serialization.Probe.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "defineConstraints": [
+    "ODIN_INSPECTOR"
+  ],
+  "rootNamespace": "RiseOn.Serialization.Probe.Editor"
+}

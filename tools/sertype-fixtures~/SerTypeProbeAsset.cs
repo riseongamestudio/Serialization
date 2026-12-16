@@ -1,4 +1,4 @@
-﻿using RiseOn.Serializables;
+﻿using RiseOn.Serialization;
 using UnityEngine;
 public class SerTypeProbeAsset : ScriptableObject {
     public SerType type;

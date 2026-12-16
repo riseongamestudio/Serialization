@@ -4,7 +4,7 @@ using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 
-namespace RiseOn.Serializables.JsonTests {
+namespace RiseOn.Serialization.JsonTests {
     public class JsonConverterTests {
         public enum Key { Coins = 1, Cash = Coins, Gems = 8 }
 

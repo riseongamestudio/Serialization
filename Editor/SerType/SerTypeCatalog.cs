@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
-using RiseOn.Utils.Editor.SearchWindow;
+using RiseOn.Core.Editor.SearchWindow;
 using Sirenix.Utilities;
 using UnityEditor;
 using UnityEditor.Compilation;
@@ -13,7 +13,7 @@ using UnityEngine;
 using Assembly = System.Reflection.Assembly;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Serializables.Editor {
+namespace RiseOn.Serialization.Editor {
     internal static class SerTypeCatalog {
         private static Type[] allTypes;
         private static HashSet<string> playerNames;
