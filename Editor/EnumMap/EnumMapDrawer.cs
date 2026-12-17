@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Reflection;
 using RiseOn.Core;
 using RiseOn.Core.Editor;
 using Sirenix.OdinInspector.Editor;
@@ -39,7 +38,7 @@ namespace RiseOn.Serialization.Editor {
                 return;
             }
 
-            using var section = Section.Foldout(Property, label.text, label.tooltip, padded: false, barValue: true);
+            using var section = Section.Foldout(Property, label.text, label.tooltip, padded: false, barValue: true, showArrow: map.entries.Count > 0);
             if (Property.State.Expanded) searchText = EditorGUI.TextField(SearchRect(section.BarValue), searchText, EditorStyles.toolbarSearchField);
             if (!section.Open) return;
 
@@ -60,8 +59,10 @@ namespace RiseOn.Serialization.Editor {
 
                 static string KeyLabel(string member) {
                     if (string.IsNullOrEmpty(member)) return string.Empty;
-                    var named = typeof(TKey).GetField(member)?.GetCustomAttribute<InspectorNameAttribute>();
-                    return named != null ? named.displayName : ObjectNames.NicifyVariableName(member);
+                    // Only exact declared names resolve: numeric strings and stale/composite names keep their saved spelling.
+                    return Enum.IsDefined(typeof(TKey), member) && Enum.TryParse<TKey>(member, out var key)
+                        ? ChoiceFieldUtility.NameOf(key)
+                        : ObjectNames.NicifyVariableName(member);
                 }
             }
 
