@@ -21,14 +21,14 @@
 
 | Dependency | Cách cung cấp | Mục đích |
 | --- | --- | --- |
-| Unity 6000.3 trở lên | Cài Unity Editor được hỗ trợ. | Serialize trong Unity và tích hợp Inspector. |
+| Unity 6000.7 trở lên | Cài Unity Editor được hỗ trợ. | Serialize trong Unity và tích hợp Inspector. |
 | Odin Inspector | Cài package có bản quyền trước khi import package này. | Drawer Inspector và chỉnh managed reference; bắt buộc cả khi chỉ dùng wrapper runtime. |
-| `com.riseon.core` 7.0.0 | Đã khai báo trong `package.json`; cung cấp qua registry RiseOn hoặc package local đúng phiên bản. | Attribute runtime và control Editor dùng chung. |
+| `com.riseon.core` 8.0.0 | Đã khai báo trong `package.json`; cung cấp qua registry RiseOn hoặc package local đúng phiên bản. | Attribute runtime và control Editor dùng chung. |
 | `com.unity.nuget.newtonsoft-json` 3.2.2 (tùy chọn) | Thêm package Unity này khi cần bộ chuyển đổi JSON. | Bật các converter tùy chọn `SERIALIZATION_SUPPORT_NEWTONSOFT`. |
 
 ## Cài đặt
 
-Với phiên bản đã phát hành, gộp registry và dependency dưới đây vào `Packages/manifest.json`. Kiểm tra Serialization 4.0.0 và Core 7.0.0 đã được phục vụ trước khi chọn cách cài qua registry. Unity chọn scope khớp dài nhất; giữ `com.riseon` ở RiseOn.
+Với phiên bản đã phát hành, gộp registry và dependency dưới đây vào `Packages/manifest.json`. Kiểm tra Serialization 5.0.0 và Core 8.0.0 đã được phục vụ trước khi chọn cách cài qua registry. Unity chọn scope khớp dài nhất; giữ `com.riseon` ở RiseOn.
 
 <!-- riseon:self-install -->
 ```json
@@ -54,15 +54,15 @@ Với phiên bản đã phát hành, gộp registry và dependency dưới đây
     }
   ],
   "dependencies": {
-    "com.riseon.serialization": "4.0.0"
+    "com.riseon.serialization": "5.0.0"
   }
 }
 ```
 <!-- /riseon:self-install -->
 
-Để cài qua Git, thêm `https://github.com/riseongamestudio/Serialization.git` trong Package Manager. Cung cấp Core 7.0.0 qua registry trên hoặc package local đúng phiên bản.
+Để cài qua Git, thêm `https://github.com/riseongamestudio/Serialization.git` trong Package Manager. Cung cấp Core 8.0.0 qua registry trên hoặc package local đúng phiên bản.
 
-Để cài local, đặt source ở đường dẫn đã biết và dùng `"com.riseon.serialization": "file:D:/path/to/Serialization"`. Cũng cung cấp Core 7.0.0 từ local hoặc registry. Cài Odin Inspector có bản quyền trước khi import hai package.
+Để cài local, đặt source ở đường dẫn đã biết và dùng `"com.riseon.serialization": "file:D:/path/to/Serialization"`. Cũng cung cấp Core 8.0.0 từ local hoặc registry. Cài Odin Inspector có bản quyền trước khi import hai package.
 
 ## Bắt đầu nhanh
 
@@ -98,7 +98,7 @@ Các drawer cung cấp giao diện chọn type và object, đồng thời giữ 
 
 `EnumMap<TKey,TValue>` ánh xạ khóa enum tới giá trị đã lưu và xử lý thay đổi enum theo tên trước, rồi theo giá trị số bên dưới. `SerObject<T>` và `ListSerObject<T>` lưu tham chiếu Unity object qua interface. `SerRef<T>` và `ListSerRef<T>` lưu managed reference có picker type. `SerType` lưu định danh type chính xác, `SerMoment` lưu mili giây Unix theo UTC, còn `SerNullable<T>` hỗ trợ override có kế thừa.
 
-Picker của package dùng `ChoiceSearchWindow` của Utility; menu Odin chuẩn và Undo vẫn hoạt động như thường. Định danh `SerType` bị thiếu được giữ lại đến khi người dùng chủ động thay thế.
+Picker của package dùng `ChoiceSearchWindow` của Core; menu Odin chuẩn và Undo vẫn hoạt động như thường. Định danh `SerType` bị thiếu được giữ lại đến khi người dùng chủ động thay thế.
 
 ## Lịch sử thay đổi
 
@@ -108,7 +108,7 @@ Khi nâng cấp phiên bản hoặc chuyển dữ liệu đã lưu, đọc [CHAN
 
 ## Phát triển
 
-Dùng các lệnh trong `CONTRIBUTING.md`. Package không dùng reflection để truy cập phần nội bộ của Unity, Odin hay Utility.
+Dùng các lệnh trong `CONTRIBUTING.md`. Package không dùng reflection để truy cập phần nội bộ của Unity, Odin hay Core.
 
 ## Giấy phép
 
