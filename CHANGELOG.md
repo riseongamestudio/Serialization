@@ -19,11 +19,11 @@
 
 ### Breaking rename
 
-- Replace `com.riseon.serializables` with `com.riseon.serialization` 4.0.0 in
+- Replace `com.riseon.serialization` with `com.riseon.serialization` 4.0.0 in
   manifests, pack dependencies, registry scopes where specific and `testables`.
   Remove the old package. Update Git URLs from `riseongamestudio/Serializables`
   to `riseongamestudio/Serialization` in manifests, tooling and CI.
-- Change namespace prefixes `RiseOn.Serializables` to `RiseOn.Serialization` in
+- Change namespace prefixes `RiseOn.Serialization` to `RiseOn.Serialization` in
   source and reflection strings. Change the same assembly prefix in `.asmdef`,
   `.asmref`, `InternalsVisibleTo`, linker XML and explicit DLL paths, retaining
   suffixes such as `.Editor`, `.Requirements`, `.Tests`, `.PlayModeTests` and `.JsonTests`.
@@ -40,8 +40,8 @@ Back up data and close Unity before editing it. Do not resave assets while their
 managed-reference identities are unresolved.
 
 - In text-serialized scenes, prefabs, assets, presets and overrides, replace
-  `ns: RiseOn.Serializables` with `ns: RiseOn.Serialization` and
-  `asm: RiseOn.Serializables` with `asm: RiseOn.Serialization` in managed-reference
+  `ns: RiseOn.Serialization` with `ns: RiseOn.Serialization` and
+  `asm: RiseOn.Serialization` with `asm: RiseOn.Serialization` in managed-reference
   YAML `type: {class: ..., ns: ..., asm: ...}` records. Keep namespace and assembly
   suffixes. Update old qualified identities inside generic `class` values and
   `m_EditorClassIdentifier` strings too, retaining Unity's separators. Keep `rid`,
@@ -63,7 +63,7 @@ managed-reference identities are unresolved.
   custom binary saves with the application's own save pipeline or recreate them.
   If using default .NET DataContract XML identities for pack types, update the
   namespace URI prefix
-  `http://schemas.datacontract.org/2004/07/RiseOn.Serializables` to
+  `http://schemas.datacontract.org/2004/07/RiseOn.Serialization` to
   `http://schemas.datacontract.org/2004/07/RiseOn.Serialization`, retaining suffixes,
   or re-export the data using the new application's serializer.
 - Rebuild Addressables content and then the Player with a clean build cache if
@@ -82,7 +82,7 @@ Utility 7.0.0 must be served first, followed by Serialization 4.0.0, Transition 
 
 ### Utility family and class names
 
-- Replace `com.riseon.utils` with `com.riseon.core` 7.0.0; replace namespace/assembly prefix `RiseOn.Utils` with `RiseOn.Core`, preserving suffixes. Replace `RISEON_UTILS_TOOLS` with `RISEON_UTILITY_TOOLS`. Remove old Utils packages; never install both families together.
+- Replace `com.riseon.core` with `com.riseon.core` 7.0.0; replace namespace/assembly prefix `RiseOn.Core` with `RiseOn.Core`, preserving suffixes. Replace `RISEON_UTILS_TOOLS` with `RISEON_UTILITY_TOOLS`. Remove old Utils packages; never install both families together.
 - The Serialization/Transition wrapper and transition class-local names are unchanged. In source, generic serialized identities and consumer serializer metadata, replace these exact Utility class names and preserve their namespace suffixes:
   - `AssetFindUtils` -> `AssetFindUtility`.
   - `ChoiceFieldUtils` -> `ChoiceFieldUtility`.
