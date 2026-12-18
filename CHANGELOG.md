@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Publish the Odin Inspector 4 gate migration with the refreshed release tooling pin.
+
 - Publish the Odin Inspector 4 gate migration and Core 8.0.1 dependency update.
 
 ## [5.0.0] - 2026-12-17
