@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
 using UnityEditor;
@@ -10,7 +10,7 @@ public static class NullableCompile {
             var folder = Path.Combine(NullableCapture.Output, "Compile-" + target);
             Directory.CreateDirectory(folder);
             var result = PlayerBuildInterface.CompilePlayerScripts(new ScriptCompilationSettings {
-                target = target, group = BuildPipeline.GetBuildTargetGroup(target), extraScriptingDefines = new[] { "ODIN_INSPECTOR_4" }
+                target = target, group = BuildPipeline.GetBuildTargetGroup(target), extraScriptingDefines = new[] { "ODIN_INSPECTOR_4_1" }
             }, folder);
             if (!result.assemblies.Any(path => Path.GetFileName(path) is "RiseOn.Serialization.dll")) throw new Exception("Missing Serializables assembly for " + target);
             File.WriteAllLines(folder + "/assemblies.txt", result.assemblies);

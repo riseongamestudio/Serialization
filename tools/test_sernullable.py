@@ -47,7 +47,7 @@ def main():
     shutil.copy2(args.sandbox / 'ProjectSettings/ProjectVersion.txt', project / 'ProjectSettings/ProjectVersion.txt')
     shutil.copytree(source / 'tools/sernullable-fixtures~', project / 'Assets', dirs_exist_ok=True)
     (project / 'Assets/Editor').mkdir(parents=True, exist_ok=True)
-    settings = '%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!129 &1\nPlayerSettings:\n  serializedVersion: 28\n  companyName: RiseOn\n  productName: SerNullable Probe\n  scriptingDefineSymbols:\n    Standalone: ODIN_INSPECTOR_4\n    Android: ODIN_INSPECTOR_4\n    iPhone: ODIN_INSPECTOR_4\n'
+    settings = '%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!129 &1\nPlayerSettings:\n  serializedVersion: 28\n  companyName: RiseOn\n  productName: SerNullable Probe\n  scriptingDefineSymbols:\n    Standalone: ODIN_INSPECTOR_4_1\n    Android: ODIN_INSPECTOR_4_1\n    iPhone: ODIN_INSPECTOR_4_1\n'
     (project / 'ProjectSettings/ProjectSettings.asset').write_text(settings)
     dependencies = {'com.riseon.serialization': 'file:' + (output / 'Serializables').as_posix(), 'com.riseon.core': 'file:' + (output / 'Utils').as_posix(), 'com.unity.test-framework': '1.9.0', 'com.unity.nuget.newtonsoft-json': '3.2.1', 'com.unity.mathematics': '1.3.2'}
     for module in ('imgui', 'uielements', 'jsonserialize', 'physics2d', 'physics', 'animation', 'audio', 'imageconversion', 'androidjni'):
