@@ -23,12 +23,12 @@
 | --- | --- | --- |
 | Unity 6000.7.0f1 or later | Install a supported Unity Editor. | Unity serialization and Inspector integration. |
 | Odin Inspector | Install the licensed package manually before importing this package. | Inspector drawers and managed-reference editing; required even in projects using runtime wrappers only. |
-| `com.riseon.core` 8.0.2 | Declared in `package.json`; provide it from the RiseOn registry or a matching local package. | Shared runtime attributes and public Editor controls. |
+| `com.riseon.core` 8.0.11 | Declared in `package.json`; provide it from the RiseOn registry or a matching local package. | Shared runtime attributes and public Editor controls. |
 | `com.unity.nuget.newtonsoft-json` 3.2.2 (optional) | Add this Unity package when JSON converters are needed. | Enables the optional `SERIALIZATION_SUPPORT_NEWTONSOFT` converters. |
 
 ## Installation
 
-For a published version, merge the registries and dependency below into `Packages/manifest.json`. Confirm that Serialization 5.0.2 and Core 8.0.2 are served before choosing the registry route. Unity selects the longest matching scope; keep `com.riseon` on RiseOn.
+For a published version, merge the registries and dependency below into `Packages/manifest.json`. Confirm that Serialization 5.0.7 and Core 8.0.11 are served before choosing the registry route. Unity selects the longest matching scope; keep `com.riseon` on RiseOn.
 
 <!-- riseon:self-install -->
 ```json
@@ -54,15 +54,15 @@ For a published version, merge the registries and dependency below into `Package
     }
   ],
   "dependencies": {
-    "com.riseon.serialization": "5.0.2"
+    "com.riseon.serialization": "5.0.7"
   }
 }
 ```
 <!-- /riseon:self-install -->
 
-For Git installation, add `https://github.com/riseongamestudio/Serialization.git` in Package Manager. Provide Core 8.0.2 through the registry above or a matching local package.
+For Git installation, add `https://github.com/riseongamestudio/Serialization.git` in Package Manager. Provide Core 8.0.11 through the registry above or a matching local package.
 
-For local installation, place the source at a known path and use `"com.riseon.serialization": "file:D:/path/to/Serialization"`. Provide Core 8.0.2 locally or through the registry as well. Install Odin Inspector manually before importing either package.
+For local installation, place the source at a known path and use `"com.riseon.serialization": "file:D:/path/to/Serialization"`. Provide Core 8.0.11 locally or through the registry as well. Install Odin Inspector manually before importing either package.
 
 ## Quick start
 
