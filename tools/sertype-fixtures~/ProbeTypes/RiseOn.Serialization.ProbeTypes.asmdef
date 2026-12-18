@@ -3,6 +3,6 @@
   "rootNamespace": "RiseOn.Serialization.ProbeTypes",
   "autoReferenced": false,
   "defineConstraints": [
-    "ODIN_INSPECTOR_4"
+    "ODIN_INSPECTOR_4_1"
   ]
 }

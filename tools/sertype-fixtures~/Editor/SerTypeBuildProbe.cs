@@ -74,7 +74,7 @@ public static class SerTypeBuildProbe {
             var group = BuildPipeline.GetBuildTargetGroup(target);
             var folder = Path.Combine(Output, "Compile-" + target);
             Directory.CreateDirectory(folder);
-            var result = PlayerBuildInterface.CompilePlayerScripts(new ScriptCompilationSettings { target = target, group = group, extraScriptingDefines = new[] { "ODIN_INSPECTOR_4" } }, folder);
+            var result = PlayerBuildInterface.CompilePlayerScripts(new ScriptCompilationSettings { target = target, group = group, extraScriptingDefines = new[] { "ODIN_INSPECTOR_4_1" } }, folder);
             if (!result.assemblies.Any(path => Path.GetFileName(path) == "RiseOn.Serialization.dll")) throw new Exception("Missing player assembly");
             File.WriteAllLines(Path.Combine(Output, "compile-" + target + ".txt"), result.assemblies);
         }
