@@ -1,10 +1,10 @@
-{
-  "name": "RiseOn.Serialization.Probe.Runtime",
-  "references": [
-    "RiseOn.Serialization"
-  ],
-  "defineConstraints": [
-    "ODIN_INSPECTOR"
-  ],
-  "rootNamespace": "RiseOn.Serialization.Probe.Runtime"
-}
+{
+  "name": "RiseOn.Serialization.Probe.Runtime",
+  "references": [
+    "RiseOn.Serialization"
+  ],
+  "defineConstraints": [
+    "ODIN_INSPECTOR_4"
+  ],
+  "rootNamespace": "RiseOn.Serialization.Probe.Runtime"
+}

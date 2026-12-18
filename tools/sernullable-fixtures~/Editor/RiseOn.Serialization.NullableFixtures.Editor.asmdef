@@ -1,16 +1,16 @@
-{
-  "name": "RiseOn.Serialization.NullableFixtures.Editor",
-  "rootNamespace": "RiseOn.Serialization.NullableFixtures.Editor",
-  "references": [
-    "RiseOn.Serialization",
-    "RiseOn.Serialization.Editor",
-    "RiseOn.Core"
-  ],
-  "includePlatforms": [
-    "Editor"
-  ],
-  "defineConstraints": [
-    "ODIN_INSPECTOR"
-  ],
-  "autoReferenced": true
-}
+{
+  "name": "RiseOn.Serialization.NullableFixtures.Editor",
+  "rootNamespace": "RiseOn.Serialization.NullableFixtures.Editor",
+  "references": [
+    "RiseOn.Serialization",
+    "RiseOn.Serialization.Editor",
+    "RiseOn.Core"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "defineConstraints": [
+    "ODIN_INSPECTOR_4"
+  ],
+  "autoReferenced": true
+}

@@ -1,14 +1,14 @@
-{
-  "name": "RiseOn.Serialization.PlayModeTests",
-  "rootNamespace": "RiseOn.Serialization.PlayModeTests",
-  "references": [
-    "RiseOn.Serialization"
-  ],
-  "defineConstraints": [
-    "ODIN_INSPECTOR"
-  ],
-  "optionalUnityReferences": [
-    "TestAssemblies"
-  ],
-  "autoReferenced": false
+{
+  "name": "RiseOn.Serialization.PlayModeTests",
+  "rootNamespace": "RiseOn.Serialization.PlayModeTests",
+  "references": [
+    "RiseOn.Serialization"
+  ],
+  "defineConstraints": [
+    "ODIN_INSPECTOR_4"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false
 }

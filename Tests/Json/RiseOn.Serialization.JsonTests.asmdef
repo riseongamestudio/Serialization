@@ -6,8 +6,8 @@
   ],
   "includePlatforms": [],
   "defineConstraints": [
-    "ODIN_INSPECTOR",
-    "SERIALIZATION_SUPPORT_NEWTONSOFT"
+    "SERIALIZATION_SUPPORT_NEWTONSOFT",
+    "ODIN_INSPECTOR_4"
   ],
   "versionDefines": [
     {
