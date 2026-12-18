@@ -3,15 +3,15 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using NUnit.Framework;
-using RiseOn.Serializables.Editor;
-using RiseOn.Serializables.PlayModeTests;
+using RiseOn.Serialization.Editor;
+using RiseOn.Serialization.PlayModeTests;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Serializables.Tests {
+namespace RiseOn.Serialization.Tests {
     [EditorResources]
     public class SerTypePrefabTests {
         private string folder;

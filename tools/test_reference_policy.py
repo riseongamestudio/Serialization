@@ -49,8 +49,8 @@ PlayerSettings:
 ''', encoding='utf-8')
     (settings / 'ProjectVersion.txt').write_text('m_EditorVersion: 6000.3.19f1\n', encoding='utf-8')
     manifest = {'dependencies': {
-        'com.riseon.serializables': 'file:' + repo.as_posix(),
-        'com.riseon.utils': 'file:' + args.utils.resolve().as_posix(),
+        'com.riseon.serialization': 'file:' + repo.as_posix(),
+        'com.riseon.core': 'file:' + args.utils.resolve().as_posix(),
         'com.unity.modules.imgui': '1.0.0',
         'com.unity.modules.uielements': '1.0.0',
         'com.unity.nuget.newtonsoft-json': '3.2.1',

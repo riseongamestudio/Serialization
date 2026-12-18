@@ -5,7 +5,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 
-namespace RiseOn.Serializables.PlayModeTests {
+namespace RiseOn.Serialization.PlayModeTests {
     public class SerTypePlayModeTests {
         [UnityTest] public IEnumerator ResolveGenericAndMissingAfterAFrame() {
             var type = new SerType<IEnumerable<int>>(typeof(List<int>));

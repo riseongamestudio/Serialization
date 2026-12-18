@@ -1,6 +1,119 @@
 # Changelog
 
-All notable changes to com.riseon.serializables are documented here.
+## [Unreleased]
+
+### Added
+
+- `ISerType.Type` exposes the existing `SerType` and `SerType<T>` getters for boxed values in 4.0.0, preserving generic assignability and serialized identities.
+
+### Changed
+
+- Rename the package to `com.riseon.serialization` 4.0.0 and its namespace and assembly prefix to `RiseOn.Serialization`. Wrapper type names and serialized field keys are unchanged; update callers and saved identities as described below. No compatibility aliases are provided.
+- Edit `SerMoment` hours and minutes using a delayed, strict `HH:mm` UTC field. Valid edits preserve each selected value's date, seconds and milliseconds; invalid text does not overwrite the stored value.
+- Expose the serialized `SerRef<T>` managed-reference value explicitly to Odin so its value can be edited in the Inspector.
+
+
+### Breaking rename
+
+- Replace `com.riseon.serialization` with `com.riseon.serialization` 4.0.0 in
+  manifests, pack dependencies, registry scopes where specific and `testables`.
+  Remove the old package. Update Git URLs from `riseongamestudio/Serialization`
+  to `riseongamestudio/Serialization` in manifests, tooling and CI.
+- Change namespace prefixes `RiseOn.Serialization` to `RiseOn.Serialization` in
+  source and reflection strings. Change the same assembly prefix in `.asmdef`,
+  `.asmref`, `InternalsVisibleTo`, linker XML and explicit DLL paths, retaining
+  suffixes such as `.Editor`, `.Requirements`, `.Tests`, `.PlayModeTests` and `.JsonTests`.
+  Preserve GUID-based references.
+- Replace `SERIALIZABLES_SUPPORT_NEWTONSOFT` with
+  `SERIALIZATION_SUPPORT_NEWTONSOFT` and rename pack-prefixed source-audit symbols
+  in custom harnesses. Dependency symbols such as `ODIN_INSPECTOR` are unchanged.
+- This major version provides no compatibility aliases, obsolete wrappers,
+  serialized-type redirection or automatic migration.
+
+### Saved consumer data: required actions
+
+Back up data and close Unity before editing it. Do not resave assets while their
+managed-reference identities are unresolved.
+
+- In text-serialized scenes, prefabs, assets, presets and overrides, replace
+  `ns: RiseOn.Serialization` with `ns: RiseOn.Serialization` and
+  `asm: RiseOn.Serialization` with `asm: RiseOn.Serialization` in managed-reference
+  YAML `type: {class: ..., ns: ..., asm: ...}` records. Keep namespace and assembly
+  suffixes. Update old qualified identities inside generic `class` values and
+  `m_EditorClassIdentifier` strings too, retaining Unity's separators. Keep `rid`,
+  `fileID`, class-local names and GUIDs. References to consumer-defined types keep
+  their consumer namespace and assembly. Binary assets must be exported to editable
+  text using the old release or recreated under the new one.
+- Update all stored `SerType` values naming pack types: `namespaceName`,
+  `assemblyName` and embedded qualified identities in `localName`. For constructed
+  types also update `Nodes[].Definition` and `Nodes[].Assembly` in the escaped JSON
+  `typeShape`, including nested generic arguments and element types. Replace the
+  exact old namespace/assembly prefix with `RiseOn.Serialization`, retaining
+  suffixes, indexes, ranks and all other data. Update prefab variants and scene
+  overrides too. All parts must match the newly computed canonical identity;
+  partial edits remain missing. Unrelated consumer/framework identities do not
+  change. Earlier incompatible constructed formats are not converted by this release.
+- Update saved Newtonsoft `$type` metadata and custom assembly-qualified strings
+  naming the old pack, including nested generic arguments. `SerRefJsonConverter`
+  delegates to the configured serializer and does not convert old saves. Re-export
+  custom binary saves with the application's own save pipeline or recreate them.
+  If using default .NET DataContract XML identities for pack types, update the
+  namespace URI prefix
+  `http://schemas.datacontract.org/2004/07/RiseOn.Serialization` to
+  `http://schemas.datacontract.org/2004/07/RiseOn.Serialization`, retaining suffixes,
+  or re-export the data using the new application's serializer.
+- Rebuild Addressables content and then the Player with a clean build cache if
+  either contains affected identities. Publish matching catalogs/bundles with the
+  new Player. The pack owns no fixed public Addressables keys or labels. If a
+  consumer renames its own keys/labels or asset paths, update corresponding loaders
+  and move `.meta` files with assets to retain GUIDs.
+- `Library/SerType/link.xml` keeps its path, but must be regenerated from updated
+  identities. Recompile consumers after the rename. There are no pack-owned global
+  EditorPrefs keys, SessionState keys, ProjectSettings paths/pages, named asset
+  creation menus, source generators or analyzer diagnostic IDs to transfer.
+
+### Dependency boundary
+
+Utility 7.0.0 must be served first, followed by Serialization 4.0.0, Transition 2.0.0 and UI 1.0.0. The committed manifests use real dependency versions; only disposable trial hosts use local file dependencies.
+
+### Utility family and class names
+
+- Replace `com.riseon.core` with `com.riseon.core` 7.0.0; replace namespace/assembly prefix `RiseOn.Core` with `RiseOn.Core`, preserving suffixes. Replace `RISEON_UTILS_TOOLS` with `RISEON_UTILITY_TOOLS`. Remove old Utils packages; never install both families together.
+- The Serialization/Transition wrapper and transition class-local names are unchanged. In source, generic serialized identities and consumer serializer metadata, replace these exact Utility class names and preserve their namespace suffixes:
+  - `AssetFindUtils` -> `AssetFindUtility`.
+  - `ChoiceFieldUtils` -> `ChoiceFieldUtility`.
+  - `CollectionUtils` -> `CollectionUtility`.
+  - `ColorUtils` -> `ColorUtility`.
+  - `GizmoUtils` -> `GizmoUtility`.
+  - `HandleUtils` -> `HandleUtility`.
+  - `HelpBoxUtils` -> `HelpBoxUtility`.
+  - `HoverUtils` -> `HoverUtility`.
+  - `ImageUtils` -> `ImageUtility`.
+  - `InspectorPropertyUtils` -> `InspectorPropertyUtility`.
+  - `LogUtils` -> `LogUtility`.
+  - `MathUtils` -> `MathUtility`.
+  - `ObjectUtils` -> `ObjectUtility`.
+  - `PixelUtils` -> `PixelUtility`.
+  - `PlatformFieldUtils` -> `PlatformFieldUtility`.
+  - `PolygonUtils` -> `PolygonUtility`.
+  - `PrefabUtils` -> `PrefabUtility`.
+  - `RandomUtils` -> `RandomUtility`.
+  - `RectFieldUtils` -> `RectFieldUtility`.
+  - `RepaintUtils` -> `RepaintUtility`.
+  - `ScriptUtils` -> `ScriptUtility`.
+  - `SettingsAssetUtils` -> `SettingsAssetUtility`.
+  - `SpinnerUtils` -> `SpinnerUtility`.
+  - `SpriteRendererUtils` -> `SpriteRendererUtility`.
+  - `StringUtils` -> `StringUtility`.
+  - `StructUtils` -> `StructUtility`.
+  - `TransformUtils` -> `TransformUtility`.
+  - `UndoUtils` -> `UndoUtility`.
+  - `UnityEventUtils` -> `UnityEventUtility`.
+  - `ValueUtils` -> `ValueUtility`.
+  - `VectorUtils` -> `VectorUtility`.
+- Qualify Unity APIs as `UnityEngine.ColorUtility`, `UnityEditor.HandleUtility` and `UnityEditor.PrefabUtility` where those Unity APIs are intended. The renamed RiseOn helpers retain their own namespaces.
+
+All notable changes to com.riseon.serialization are documented here.
 
 ## [3.0.2] - 2026-12-12
 
@@ -31,7 +144,7 @@ Values of constructed types saved in the 3.0.1 format are not read by 3.0.2. The
 
 - Maintainers run JsonTests when the Newtonsoft package is installed to check round trips, enum aliases/numbers, nulls, factories and malformed data; SerRef/map creation uses typed constructors instead of Activator or runtime constructor lookup.
 
-- Developers install the minimum dependency verified with the pack: `com.riseon.utils` 5.1.1.
+- Developers install the minimum dependency verified with the pack: `com.riseon.core` 5.1.1.
 
 ## [2.3.1] - 2026-12-05
 
@@ -147,7 +260,7 @@ Values of constructed types saved in the 3.0.1 format are not read by 3.0.2. The
 
 - The Odin resolvers `ListSerObjectResolver<T>` and `ListSerRefResolver<T>` are internal implementations; Odin still registers them automatically using the pack's priority.
 
-- The minimum `com.riseon.utils` dependency is **3.0.0**; development projects use local Utils sources until that dependency is released.
+- The minimum `com.riseon.core` dependency is **3.0.0**; development projects use local Utils sources until that dependency is released.
 
 - Child READMEs focus on integration and stored data; users consult code declarations/XML documentation for member lists.
 
@@ -165,7 +278,7 @@ Values of constructed types saved in the 3.0.1 format are not read by 3.0.2. The
 
 ### Added
 
-- `EnumMap` honors `[NoRowShade]` from `com.riseon.utils`: fields bearing it have no alternating row shading.
+- `EnumMap` honors `[NoRowShade]` from `com.riseon.core`: fields bearing it have no alternating row shading.
 
 ### Fixed
 
@@ -173,7 +286,7 @@ Values of constructed types saved in the 3.0.1 format are not read by 3.0.2. The
 
 ### Changed
 
-- Update RiseOn dependencies to the versions released together: `com.riseon.utils` 2.0.0.
+- Update RiseOn dependencies to the versions released together: `com.riseon.core` 2.0.0.
 
 ## [1.0.5] - 2026-11-20
 
@@ -181,7 +294,7 @@ Values of constructed types saved in the 3.0.1 format are not read by 3.0.2. The
 
 - Require Unity 6000.3, the development version: `package.json` declares `unity`, so Package Manager does not install the pack into older Unity projects.
 
-- Update RiseOn dependencies to the versions released together: `com.riseon.utils` 1.0.18.
+- Update RiseOn dependencies to the versions released together: `com.riseon.core` 1.0.18.
 
 ## [1.0.4] - 2026-11-20
 
@@ -195,9 +308,9 @@ Values of constructed types saved in the 3.0.1 format are not read by 3.0.2. The
 
 - `EnumMap` is a collapsible section like those in RiseOn settings: its name is on the bar, search is on the bar while expanded, and keys use striped `SectionRows`. `HideLabel` draws only the rows, without the bar or frame, because the containing map already has a name and frame. The key-update button is named **Update keys** and sits in the warning box.
 
-- `ListSerRef` and `ListSerObject` draw as `[SectionList]` sections: + on the bar, a remove icon on each row and draggable reorder handles. Require `com.riseon.utils` 1.0.15.
+- `ListSerRef` and `ListSerObject` draw as `[SectionList]` sections: + on the bar, a remove icon on each row and draggable reorder handles. Require `com.riseon.core` 1.0.15.
 
-- Remove `EnumMap`'s special Alt+Shift+click: Alt+click on its foldout expands or collapses everything below through `RecursiveFoldoutDrawer` from `com.riseon.utils`, like every other foldout.
+- Remove `EnumMap`'s special Alt+Shift+click: Alt+click on its foldout expands or collapses everything below through `RecursiveFoldoutDrawer` from `com.riseon.core`, like every other foldout.
 
 ### Removed
 
@@ -215,15 +328,15 @@ Values of constructed types saved in the 3.0.1 format are not read by 3.0.2. The
 
 ### Fixed
 
-- Because the pack uses Odin itself, it has its own `RiseOn.Serializables.Requirements` assembly: missing Odin Inspector or the `ODIN_INSPECTOR` define on the selected platform produces an error explicitly stating that this pack needs Odin.
+- Because the pack uses Odin itself, it has its own `RiseOn.Serialization.Requirements` assembly: missing Odin Inspector or the `ODIN_INSPECTOR` define on the selected platform produces an error explicitly stating that this pack needs Odin.
 
 ## [1.0.1] - 2026-09-25
 
 ### Fixed
 
-- Odin-dependent assemblies add `defineConstraints: ODIN_INSPECTOR`: they are skipped without Odin, and `RiseOn.Utils.Requirements` provides the explanatory error.
+- Odin-dependent assemblies add `defineConstraints: ODIN_INSPECTOR`: they are skipped without Odin, and `RiseOn.Core.Requirements` provides the explanatory error.
 
-- The minimum `com.riseon.utils` dependency is 1.0.1.
+- The minimum `com.riseon.core` dependency is 1.0.1.
 
 ## [1.0.0] - 2026-09-23
 
@@ -231,11 +344,11 @@ Values of constructed types saved in the 3.0.1 format are not read by 3.0.2. The
 
 - `EnumMap<TKey, TValue>` is a serializable enum map with all keys always present. Each entry stores both the key's number and name so values survive inserted, deleted or renamed enum members. `[FlattenSingleKey]` draws a single-member enum map as one value field.
 
-- `SerObject<T>` and `ListSerObject<T>` reference `UnityEngine.Object` through interfaces. The picker button opens the `com.riseon.utils` search window with the assigned value highlighted.
+- `SerObject<T>` and `ListSerObject<T>` reference `UnityEngine.Object` through interfaces. The picker button opens the `com.riseon.core` search window with the assigned value highlighted.
 
 - `SerRef<T>` and `ListSerRef<T>` provide `[SerializeReference]` with a type picker for each item.
 
-- `SerMoment` stores a time as Unix milliseconds and works like `DateTime` at UTC+0: arithmetic, comparison, formatting, parsing and conversion to and from `DateTime` and `DateTimeOffset`. Its collapsible drawer has a selectable, copyable UTC+0 header; expanded, it offers sliders for hours, minutes, seconds, milliseconds, day, month and year, and a context menu with Now and Reset. Network time is provided by `NetworkTime` in `com.riseon.utils.network`.
+- `SerMoment` stores a time as Unix milliseconds and works like `DateTime` at UTC+0: arithmetic, comparison, formatting, parsing and conversion to and from `DateTime` and `DateTimeOffset`. Its collapsible drawer has a selectable, copyable UTC+0 header; expanded, it offers sliders for hours, minutes, seconds, milliseconds, day, month and year, and a context menu with Now and Reset. Network time is provided by `NetworkTime` in `com.riseon.core.network`.
 
 - `SerMoment`, `SerRef<T>` and `SerObject<T>` carry `[DataContract]`: Newtonsoft.Json can read and write them without the pack depending on Newtonsoft.
 

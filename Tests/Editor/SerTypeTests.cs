@@ -5,8 +5,8 @@ using System.Linq;
 using System.Reflection;
 using System.Xml.Linq;
 using NUnit.Framework;
-using RiseOn.Serializables.Editor;
-using RiseOn.Utils.Editor.SearchWindow;
+using RiseOn.Serialization.Editor;
+using RiseOn.Core.Editor.SearchWindow;
 using Sirenix.OdinInspector;
 using Sirenix.OdinInspector.Editor;
 using Sirenix.Utilities;
@@ -16,10 +16,22 @@ using UnityEngine.TestTools;
 using System.Collections;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Serializables.Tests {
+namespace RiseOn.Serialization.Tests {
     [EditorResources]
     public class SerTypeTests {
         [SetUp] public void Reset() { SerTypeCache.Reset(); }
+
+        [Test] public void BoxedTypeResolvesWithItsGenericConstraint() {
+            ISerType plain = new SerType(typeof(string));
+            ISerType generic = new SerType<object>(typeof(string));
+            Assert.That(plain.Type, Is.SameAs(typeof(string)));
+            Assert.That(generic.Type, Is.SameAs(typeof(string)));
+            var incompatible = new SerType<IDisposable> {
+                localName = "String", namespaceName = "System", assemblyName = typeof(string).Assembly.GetName().Name
+            };
+            Assert.That(((ISerType)incompatible).Type, Is.Null);
+            Assert.That(((ISerType)default(SerType)).Type, Is.Null);
+        }
 
         [TestCase(typeof(string))]
         [TestCase(typeof(int))]
@@ -154,7 +166,7 @@ namespace RiseOn.Serializables.Tests {
         }
 
         [Test] public void RealScriptDropUsesCompilationAssemblyForZeroOneMany() {
-            const string Root = "Packages/com.riseon.serializables/";
+            const string Root = "Packages/com.riseon.serialization/";
             Assert.That(SerTypeCatalog.ScriptTypes(Root + "Runtime/SerType/SerType.Generic.cs", typeof(object), null), Is.Empty);
             Assert.That(SerTypeCatalog.ScriptTypes(Root + "Tests/Editor/SerTypeTests.cs", typeof(object), null), Is.EqualTo(new[] { typeof(SerTypeTests) }));
             Assert.That(SerTypeCatalog.ScriptTypes(Root + "Tests/Editor/ScriptEnum.cs", typeof(object), null), Is.EqualTo(new[] { typeof(ScriptEnum) }));

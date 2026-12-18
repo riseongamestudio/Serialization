@@ -1,8 +1,8 @@
-﻿#if SERIALIZABLES_SUPPORT_NEWTONSOFT
+﻿#if SERIALIZATION_SUPPORT_NEWTONSOFT
 using System;
 using Newtonsoft.Json;
 
-namespace RiseOn.Serializables {
+namespace RiseOn.Serialization {
     /// <summary>
     /// Register with the serializer to read and write a reference as its wrapped value.
     /// </summary>

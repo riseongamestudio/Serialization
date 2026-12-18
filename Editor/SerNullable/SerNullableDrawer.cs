@@ -5,7 +5,7 @@ using Sirenix.Utilities.Editor;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Serializables.Editor {
+namespace RiseOn.Serialization.Editor {
     internal interface ISerNullablePreview { PropertyTree PreviewTree { get; } }
     internal sealed class SerNullableDrawer<T> : OdinValueDrawer<SerNullable<T>>, IDisposable, ISerNullablePreview {
         private sealed class Preview {

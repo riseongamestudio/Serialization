@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace RiseOn.Serializables {
+namespace RiseOn.Serialization {
     /// <summary>Resolves an inherited value and its source using Odin member names or expressions.</summary>
     [AttributeUsage(AttributeTargets.Field | AttributeTargets.Property)]
     public sealed class InheritedValueAttribute : Attribute {

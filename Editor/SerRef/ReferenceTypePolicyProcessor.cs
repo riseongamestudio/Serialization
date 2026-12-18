@@ -1,16 +1,25 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using RiseOn.Utils;
+using RiseOn.Core;
 using Sirenix.OdinInspector;
 using Sirenix.OdinInspector.Editor;
+using UnityEditor;
 
-namespace RiseOn.Serializables.Editor {
+namespace RiseOn.Serialization.Editor {
     // Run after type attributes and wrapper forwarding, so AllowGenerics cannot bypass the policy.
     [ResolverPriority(-10000)]
     internal sealed class ReferenceTypePolicyProcessor : OdinAttributeProcessor {
         public override bool CanProcessSelfAttributes(InspectorProperty property) {
-            return property.Info.SerializationBackend == SerializationBackend.UnityPolymorphic;
+            if (property.Info.SerializationBackend == SerializationBackend.UnityPolymorphic) return true;
+            // Odin can expose a Unity 6.7 SerializeReference as backend None when
+            // ShowInInspector is needed for visibility. Use its real Unity backing,
+            // not the displayed value type, so policies still reach SerRef.value.
+            var serialized = property.Tree.UnitySerializedObject;
+            var path = property.UnityPropertyPath;
+            if (serialized == null || string.IsNullOrEmpty(path)) return false;
+            using var field = serialized.FindProperty(path);
+            return field != null && field.propertyType == SerializedPropertyType.ManagedReference;
         }
 
         public override void ProcessSelfAttributes(InspectorProperty property, List<Attribute> attributes) {

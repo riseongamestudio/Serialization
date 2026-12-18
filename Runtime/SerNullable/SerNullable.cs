@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using RiseOn.Utils;
+using RiseOn.Core;
 using UnityEngine;
 
-namespace RiseOn.Serializables {
+namespace RiseOn.Serialization {
     /// <summary>An optional override; a present reference may explicitly contain null.</summary>
     [Serializable]
     [ForwardAttributesTo(nameof(value))]

@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
-using RiseOn.Utils;
+using RiseOn.Core;
 using UnityEngine;
 
-namespace RiseOn.Serializables {
+namespace RiseOn.Serialization {
     [Serializable]
     [ForwardAttributesTo(nameof(entries))]
     public partial class EnumMap<TKey, TValue> :

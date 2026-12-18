@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.Serialization;
-using RiseOn.Utils.Editor.SearchWindow;
+using RiseOn.Core.Editor.SearchWindow;
 using Sirenix.OdinInspector;
 using Sirenix.OdinInspector.Editor;
 using Sirenix.OdinInspector.Editor.ValueResolvers;
@@ -12,7 +12,7 @@ using UnityEditor;
 using UnityEditorInternal;
 using UnityEngine;
 
-namespace RiseOn.Serializables.Editor {
+namespace RiseOn.Serialization.Editor {
     [DrawerPriority(0, 0, 4000)]
     internal sealed class ReferenceTypeFilterDrawer : OdinAttributeDrawer<ReferenceTypeFilterAttribute>, IDefinesGenericMenuItems {
         protected override void DrawPropertyLayout(GUIContent label) {

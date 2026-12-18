@@ -1,12 +1,12 @@
 {
-  "name": "RiseOn.Serializables.Tests",
-  "rootNamespace": "RiseOn.Serializables.Tests",
+  "name": "RiseOn.Serialization.Tests",
+  "rootNamespace": "RiseOn.Serialization.Tests",
   "references": [
-    "RiseOn.Serializables",
-    "RiseOn.Serializables.Editor",
-    "RiseOn.Serializables.PlayModeTests",
-    "RiseOn.Utils",
-    "RiseOn.Utils.Editor"
+    "RiseOn.Serialization",
+    "RiseOn.Serialization.Editor",
+    "RiseOn.Serialization.PlayModeTests",
+    "RiseOn.Core",
+    "RiseOn.Core.Editor"
   ],
   "includePlatforms": [
     "Editor"

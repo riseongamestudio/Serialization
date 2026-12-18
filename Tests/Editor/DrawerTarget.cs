@@ -4,7 +4,7 @@ using System.IO;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
-namespace RiseOn.Serializables.Tests {
+namespace RiseOn.Serialization.Tests {
     internal class DrawerTarget : ScriptableObject {
         [Required] public SerType Value;
         [AllowedReferenceTypes(typeof(IDisposable), typeof(MemoryStream))] public SerType<IDisposable> Typed;

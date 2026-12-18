@@ -1,6 +1,6 @@
 ﻿using System;
-using RiseOn.Utils.Editor;
-using RiseOn.Utils.Editor.SearchWindow;
+using RiseOn.Core.Editor;
+using RiseOn.Core.Editor.SearchWindow;
 using Sirenix.OdinInspector;
 using Sirenix.OdinInspector.Editor;
 using Sirenix.Utilities.Editor;
@@ -8,7 +8,7 @@ using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Serializables.Editor {
+namespace RiseOn.Serialization.Editor {
     public class SerObjectDrawer<TValue> : OdinValueDrawer<SerObject<TValue>>, IDisposable where TValue : class {
         private const float PickButtonWidth = 19;
 
@@ -98,7 +98,7 @@ namespace RiseOn.Serializables.Editor {
                     if (serObj.value == null) continue;   // empty or destroyed, which is the required box's job
                     if (serObj.value is TValue) continue;
 
-                    HelpBoxUtils.Draw($"{serObj.value.GetType().Name} is not a {typeof(TValue).Name}. Left over from an older type, and it reads as null at runtime.", MessageType.Error);
+                    HelpBoxUtility.Draw($"{serObj.value.GetType().Name} is not a {typeof(TValue).Name}. Left over from an older type, and it reads as null at runtime.", MessageType.Error);
 
                     return true;
                 }
@@ -114,7 +114,7 @@ namespace RiseOn.Serializables.Editor {
                     ? $"{context.Property.NiceName} is required."
                     : context.requiredAttr.ErrorMessage;
 
-                HelpBoxUtils.Draw(message, (MessageType) context.requiredAttr.MessageType);
+                HelpBoxUtility.Draw(message, (MessageType) context.requiredAttr.MessageType);
 
                 static bool HasMissingRequiredValue(SerObjectDrawer<TValue> context) {
                     // Note: must go through IsNull (Unity's == overload). A pattern like { value: null }

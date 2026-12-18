@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace RiseOn.Serializables {
+namespace RiseOn.Serialization {
     /// <summary>Allows concrete types assignable to at least one listed type or marker interface within the reference contract.</summary>
     public sealed class AllowedReferenceTypesAttribute : ReferenceTypePolicyAttribute {
         private readonly Type[] types;

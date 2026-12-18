@@ -1,1 +1,1 @@
-﻿namespace RiseOn.Serializables.Tests { internal enum ScriptEnum { First, Second } }
+﻿namespace RiseOn.Serialization.Tests { internal enum ScriptEnum { First, Second } }

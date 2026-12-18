@@ -1,10 +1,10 @@
 ﻿using System;
 using UnityEngine;
 
-namespace RiseOn.Serializables {
+namespace RiseOn.Serialization {
     /// <summary>A serialized type identity. Missing identities are retained until explicitly replaced.</summary>
     [Serializable]
-    public struct SerType<T> : IEquatable<SerType<T>> {
+    public struct SerType<T> : IEquatable<SerType<T>>, ISerType {
         [SerializeField] internal string localName;
         [SerializeField] internal string namespaceName;
         [SerializeField] internal string assemblyName;

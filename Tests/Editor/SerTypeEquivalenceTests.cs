@@ -3,9 +3,9 @@ using System.Linq;
 using System.IO;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
-using RiseOn.Serializables.Editor;
+using RiseOn.Serialization.Editor;
 using NUnit.Framework;
-namespace RiseOn.Serializables.Tests {
+namespace RiseOn.Serialization.Tests {
     [EditorResources]
     public sealed class SerTypeEquivalenceTests {
         [Test] public void UnbindableDynamicAssemblyDoesNotExpandReleasedResolution() {

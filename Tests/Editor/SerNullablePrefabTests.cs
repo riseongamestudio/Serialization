@@ -1,12 +1,12 @@
 ﻿using System;
 using NUnit.Framework;
-using RiseOn.Serializables.Editor;
-using RiseOn.Serializables.PlayModeTests;
+using RiseOn.Serialization.Editor;
+using RiseOn.Serialization.PlayModeTests;
 using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Serializables.Tests {
+namespace RiseOn.Serialization.Tests {
     [EditorResources]
     public class SerNullablePrefabTests {
         [Test] public void PrefabOverrideRevertsStateSeedAndStoredValue() {

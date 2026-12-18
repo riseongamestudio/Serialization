@@ -1,11 +1,11 @@
-﻿#if SERIALIZABLES_SUPPORT_NEWTONSOFT
+﻿#if SERIALIZATION_SUPPORT_NEWTONSOFT
 using System;
 using System.Globalization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using UnityEngine.Scripting;
 
-namespace RiseOn.Serializables {
+namespace RiseOn.Serialization {
     [JsonConverter(typeof(SerMomentJsonConverter))]
     public partial struct SerMoment { }
 

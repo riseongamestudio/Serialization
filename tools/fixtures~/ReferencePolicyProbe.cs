@@ -4,10 +4,10 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using RiseOn.Utils.Editor.SearchWindow;
+using RiseOn.Core.Editor.SearchWindow;
 using PolicyFixture;
-using RiseOn.Serializables;
-using RiseOn.Utils;
+using RiseOn.Serialization;
+using RiseOn.Core;
 using Sirenix.OdinInspector;
 using Sirenix.OdinInspector.Editor;
 using Sirenix.OdinInspector.Editor.ValueResolvers;
@@ -61,7 +61,7 @@ public static class ReferencePolicyProbe {
                     Check(property, typeof(FixedReward));
                     var fixedPicker = property.GetActiveDrawerChain().BakedDrawerArray.OfType<Sirenix.OdinInspector.Editor.Drawers.TypeFilterAttributeDrawer>().Single();
                     if (!fixedPicker.Initialized) fixedPicker.Initialize(property);
-                    RiseOn.Serializables.Editor.ReferenceTypeFilterDrawer.Assign(property, typeof(FixedReward));
+                    RiseOn.Serialization.Editor.ReferenceTypeFilterDrawer.Assign(property, typeof(FixedReward));
                     FlushChanges(property);
                     property.ValueEntry.ApplyChanges();
                 }
@@ -69,9 +69,9 @@ public static class ReferencePolicyProbe {
                 Assert(target.Fixed is FixedReward { Amount: 0 } && target.FixedWrapped.Value is FixedReward { Amount: 0 } && target.FixedList[0] is FixedReward { Amount: 0 }, "real Odin picker creates parameter-only constructors for direct and wrapper fields");
                 var wrapped = tree.GetPropertyAtPath(nameof(PolicyTarget.Wrapped)).Children[0];
                 Assert(typeof(LeafPolicyAttribute).IsSubclassOf(typeof(ReferenceTypePolicyAttribute)), "consumer derives public policy contract");
-                var error = RiseOn.Serializables.Editor.ReferenceTypeFilter.GetError(wrapped);
+                var error = RiseOn.Serialization.Editor.ReferenceTypeFilter.GetError(wrapped);
                 Assert(error != null && error.Contains(wrapped.Path) && error.Contains(typeof(Item).FullName), "legacy error contains exact property path and type");
-                Assert(RiseOn.Serializables.Editor.ReferenceTypeFilter.GetError(generic) == null, "null value has no policy error");
+                Assert(RiseOn.Serialization.Editor.ReferenceTypeFilter.GetError(generic) == null, "null value has no policy error");
                 var menu = new GenericMenu();
                 var drawers = wrapped.GetActiveDrawerChain().BakedDrawerArray;
                 foreach (var drawer in drawers) {
@@ -90,7 +90,7 @@ public static class ReferencePolicyProbe {
                 var added = items.Children[2].Children[0];
                 var picker = added.GetActiveDrawerChain().BakedDrawerArray.OfType<Sirenix.OdinInspector.Editor.Drawers.TypeFilterAttributeDrawer>().Single();
                 if (!picker.Initialized) picker.Initialize(added);
-                RiseOn.Serializables.Editor.ReferenceTypeFilterDrawer.Assign(added, typeof(DerivedCoin));
+                RiseOn.Serialization.Editor.ReferenceTypeFilterDrawer.Assign(added, typeof(DerivedCoin));
                 FlushChanges(added);
                 added.ValueEntry.ApplyChanges();
                 tree.ApplyChanges();
@@ -132,7 +132,7 @@ public static class ReferencePolicyProbe {
                 }
                 Undo.ClearAll();
                 tree.RecordUndoForChanges = true;
-                RiseOn.Serializables.Editor.ReferenceTypeFilterDrawer.Clear(property);
+                RiseOn.Serialization.Editor.ReferenceTypeFilterDrawer.Clear(property);
                 FlushChanges(property);
                 Undo.FlushUndoRecordObjects();
                 Assert(target.Wrapped.IsNull, "Clear Reference callback clears stored wrapper value");
@@ -183,10 +183,10 @@ public static class ReferencePolicyProbe {
                 tree.GetPropertyAtPath(nameof(PolicyTarget.FixedWarning))
             };
             foreach (var property in properties) {
-                var choices = RiseOn.Serializables.Editor.ReferenceTypeFilter.GetCandidates(property).Cast<IValueDropdownItem>().ToArray();
+                var choices = RiseOn.Serialization.Editor.ReferenceTypeFilter.GetCandidates(property).Cast<IValueDropdownItem>().ToArray();
                 Assert(choices.Length == 1 && Equals(choices[0].GetValue(), typeof(FixedReward)), property.Path + " offers only the allowed type");
                 var before = EditorJsonUtility.ToJson(target);
-                RiseOn.Serializables.Editor.ReferenceTypeFilterDrawer.Assign(property, typeof(FixedReward));
+                RiseOn.Serialization.Editor.ReferenceTypeFilterDrawer.Assign(property, typeof(FixedReward));
                 Assert(EditorJsonUtility.ToJson(target) == before, "completion is deferred to the real repaint");
                 FlushChanges(property);
                 var amount = property.Name switch { nameof(PolicyTarget.FixedFactory) => 37, nameof(PolicyTarget.FixedWarning) => 17, _ => 0 };
@@ -234,7 +234,7 @@ public static class ReferencePolicyProbe {
                     target = buildTarget,
                     group = BuildPipeline.GetBuildTargetGroup(buildTarget)
                 }, folder);
-                Assert(result.assemblies.Any(path => Path.GetFileName(path) == "RiseOn.Serializables.dll"), buildTarget + " package compiles");
+                Assert(result.assemblies.Any(path => Path.GetFileName(path) == "RiseOn.Serialization.dll"), buildTarget + " package compiles");
                 Assert(result.assemblies.Any(path => Path.GetFileName(path) == "Assembly-CSharp.dll"), buildTarget + " consumer compiles");
                 File.WriteAllLines(folder + "/assemblies.txt", result.assemblies);
             }

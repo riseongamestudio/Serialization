@@ -1,13 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Reflection;
-using RiseOn.Utils;
-using RiseOn.Utils.Editor;
+using RiseOn.Core;
+using RiseOn.Core.Editor;
 using Sirenix.OdinInspector.Editor;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Serializables.Editor {
+namespace RiseOn.Serialization.Editor {
     public class EnumMapDrawer<TEnumMap, TKey, TValue> : OdinValueDrawer<TEnumMap>
         where TEnumMap : EnumMap<TKey, TValue>, new()
         where TKey : struct, Enum {
@@ -29,7 +29,7 @@ namespace RiseOn.Serializables.Editor {
 
             var needsSync = false;
             foreach (var value in ValueEntry.Values) needsSync |= !value.IsUpToDate;
-            if (needsSync && HelpBoxUtils.Draw($"The keys no longer match {typeof(TKey).Name}: it gained, lost or renamed a member since the map was saved.", MessageType.Warning,
+            if (needsSync && HelpBoxUtility.Draw($"The keys no longer match {typeof(TKey).Name}: it gained, lost or renamed a member since the map was saved.", MessageType.Warning,
                     new GUIContent("Update keys", "Updates each selected map from its own values"))) SyncEnumKey(this);
 
             var map = ValueEntry.SmartValue;

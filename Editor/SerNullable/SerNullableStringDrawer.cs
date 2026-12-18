@@ -3,7 +3,7 @@ using Sirenix.OdinInspector.Editor.Drawers;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Serializables.Editor {
+namespace RiseOn.Serialization.Editor {
     [DrawerPriority(1, 0, 0)]
     internal sealed class SerNullableStringDrawer : OdinValueDrawer<string> {
         protected override bool CanDrawValueProperty(InspectorProperty property) {

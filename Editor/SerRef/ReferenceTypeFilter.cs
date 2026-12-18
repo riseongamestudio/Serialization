@@ -7,7 +7,7 @@ using Sirenix.OdinInspector.Editor;
 using Sirenix.OdinInspector.Editor.ValueResolvers;
 using Sirenix.Utilities;
 
-namespace RiseOn.Serializables.Editor {
+namespace RiseOn.Serialization.Editor {
     internal static class ReferenceTypeFilter {
         internal static ReferenceTypePolicyAttribute FindPolicy(InspectorProperty property, IEnumerable<Attribute> attributes, Type contract = null) {
             var declared = contract ?? property.Info.TypeOfValue;

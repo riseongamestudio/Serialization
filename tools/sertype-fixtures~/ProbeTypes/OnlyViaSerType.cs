@@ -1,4 +1,4 @@
-﻿namespace RiseOn.Serializables.ProbeTypes {
+﻿namespace RiseOn.Serialization.ProbeTypes {
     public class OnlyViaSerType {
         public string Proof() { return "SerType-only-preserved-20261204"; }
     }

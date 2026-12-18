@@ -49,10 +49,10 @@ def main():
     (project / 'Assets/Editor').mkdir(parents=True, exist_ok=True)
     settings = '%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!129 &1\nPlayerSettings:\n  serializedVersion: 28\n  companyName: RiseOn\n  productName: SerNullable Probe\n  scriptingDefineSymbols:\n    Standalone: ODIN_INSPECTOR\n    Android: ODIN_INSPECTOR\n    iPhone: ODIN_INSPECTOR\n'
     (project / 'ProjectSettings/ProjectSettings.asset').write_text(settings)
-    dependencies = {'com.riseon.serializables': 'file:' + (output / 'Serializables').as_posix(), 'com.riseon.utils': 'file:' + (output / 'Utils').as_posix(), 'com.unity.test-framework': '1.6.0', 'com.unity.nuget.newtonsoft-json': '3.2.1', 'com.unity.mathematics': '1.3.2'}
+    dependencies = {'com.riseon.serialization': 'file:' + (output / 'Serializables').as_posix(), 'com.riseon.core': 'file:' + (output / 'Utils').as_posix(), 'com.unity.test-framework': '1.6.0', 'com.unity.nuget.newtonsoft-json': '3.2.1', 'com.unity.mathematics': '1.3.2'}
     for module in ('imgui', 'uielements', 'jsonserialize', 'physics2d', 'physics', 'animation', 'audio', 'imageconversion', 'androidjni'):
         dependencies['com.unity.modules.' + module] = '1.0.0'
-    (project / 'Packages/manifest.json').write_text(json.dumps({'dependencies': dependencies, 'testables': ['com.riseon.serializables']}, indent=2))
+    (project / 'Packages/manifest.json').write_text(json.dumps({'dependencies': dependencies, 'testables': ['com.riseon.serialization']}, indent=2))
     env = dict(os.environ, SERNULLABLE_OUTPUT=str(output), SERNULLABLE_SHOTS=str(output / 'shots'))
     receipts_path = output / 'receipts.json'
     receipts = json.loads(receipts_path.read_text()) if args.resume and receipts_path.exists() else []

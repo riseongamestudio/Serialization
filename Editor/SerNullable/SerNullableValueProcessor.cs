@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using Sirenix.OdinInspector.Editor;
 
-namespace RiseOn.Serializables.Editor {
+namespace RiseOn.Serialization.Editor {
     internal sealed class SerNullableValueProcessor<T> : OdinPropertyProcessor<SerNullable<T>> {
         public override void ProcessMemberProperties(List<InspectorPropertyInfo> propertyInfos) {
             var index = propertyInfos.FindIndex(info => info.PropertyName is nameof(SerNullable<T>.value));

@@ -1,7 +1,7 @@
 ﻿using System;
 using System.IO;
 using System.Linq;
-using RiseOn.Serializables;
+using RiseOn.Serialization;
 using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Player;
@@ -15,12 +15,12 @@ public static class SerTypeBuildProbe {
         EditorSettings.serializationMode = SerializationMode.ForceText;
         Directory.CreateDirectory("Assets/Resources");
         var asset = ScriptableObject.CreateInstance<SerTypeProbeAsset>();
-        var assembly = AppDomain.CurrentDomain.GetAssemblies().Single(item => item.GetName().Name == "RiseOn.Serializables.ProbeTypes");
-        asset.type = new SerType(typeof(RiseOn.Serializables.ProbeTypes.OnlyViaSerType));
+        var assembly = AppDomain.CurrentDomain.GetAssemblies().Single(item => item.GetName().Name == "RiseOn.Serialization.ProbeTypes");
+        asset.type = new SerType(typeof(RiseOn.Serialization.ProbeTypes.OnlyViaSerType));
         AssetDatabase.CreateAsset(asset, "Assets/Resources/SerTypeOnly.asset");
         var package = ScriptableObject.CreateInstance<SerTypeProbeAsset>();
-        package.packageOnly = new SerType(typeof(RiseOn.Serializables.ProbeTypes.OnlyViaPackageAsset));
-        AssetDatabase.CreateAsset(package, "Packages/com.riseon.serializables/PackageOnlyProbe.asset");
+        package.packageOnly = new SerType(typeof(RiseOn.Serialization.ProbeTypes.OnlyViaPackageAsset));
+        AssetDatabase.CreateAsset(package, "Packages/com.riseon.serialization/PackageOnlyProbe.asset");
         AssetDatabase.SaveAssets();
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         var source = new GameObject("Base");
@@ -32,21 +32,21 @@ public static class SerTypeBuildProbe {
         UnityEngine.Object.DestroyImmediate(source);
         var first = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
         host = first.GetComponent<SerTypeProbeHost>();
-        host.selected = new SerType(typeof(RiseOn.Serializables.ProbeTypes.OnlyViaPrefabOverride));
-        host.layered = JsonUtility.FromJson<SerType>("{\"localName\":\"OnlyViaLayeredOverride\",\"namespaceName\":\"RiseOn.Serializables.ProbeTypes\",\"assemblyName\":\"OldAssembly\"}");
+        host.selected = new SerType(typeof(RiseOn.Serialization.ProbeTypes.OnlyViaPrefabOverride));
+        host.layered = JsonUtility.FromJson<SerType>("{\"localName\":\"OnlyViaLayeredOverride\",\"namespaceName\":\"RiseOn.Serialization.ProbeTypes\",\"assemblyName\":\"OldAssembly\"}");
         PrefabUtility.RecordPrefabInstancePropertyModifications(host);
         prefab = PrefabUtility.SaveAsPrefabAsset(first, "Assets/First.prefab");
         UnityEngine.Object.DestroyImmediate(first);
         var second = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
         host = second.GetComponent<SerTypeProbeHost>();
-        host.layered = new SerType(typeof(RiseOn.Serializables.ProbeTypes.OnlyViaLayeredOverride));
-        host.types[0] = new SerType(typeof(RiseOn.Serializables.ProbeTypes.OnlyViaListOverride));
+        host.layered = new SerType(typeof(RiseOn.Serialization.ProbeTypes.OnlyViaLayeredOverride));
+        host.types[0] = new SerType(typeof(RiseOn.Serialization.ProbeTypes.OnlyViaListOverride));
         PrefabUtility.RecordPrefabInstancePropertyModifications(host);
         prefab = PrefabUtility.SaveAsPrefabAsset(second, "Assets/Second.prefab");
         UnityEngine.Object.DestroyImmediate(second);
         var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
         host = instance.GetComponent<SerTypeProbeHost>();
-        host.selected = new SerType(typeof(RiseOn.Serializables.ProbeTypes.OnlyViaSceneOverride));
+        host.selected = new SerType(typeof(RiseOn.Serialization.ProbeTypes.OnlyViaSceneOverride));
         PrefabUtility.RecordPrefabInstancePropertyModifications(host);
         EditorSceneManager.SaveScene(scene, "Assets/SerTypeProbe.unity");
         PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, "com.riseon.sertypeprobe");
@@ -75,7 +75,7 @@ public static class SerTypeBuildProbe {
             var folder = Path.Combine(Output, "Compile-" + target);
             Directory.CreateDirectory(folder);
             var result = PlayerBuildInterface.CompilePlayerScripts(new ScriptCompilationSettings { target = target, group = group, extraScriptingDefines = new[] { "ODIN_INSPECTOR" } }, folder);
-            if (!result.assemblies.Any(path => Path.GetFileName(path) == "RiseOn.Serializables.dll")) throw new Exception("Missing player assembly");
+            if (!result.assemblies.Any(path => Path.GetFileName(path) == "RiseOn.Serialization.dll")) throw new Exception("Missing player assembly");
             File.WriteAllLines(Path.Combine(Output, "compile-" + target + ".txt"), result.assemblies);
         }
     }

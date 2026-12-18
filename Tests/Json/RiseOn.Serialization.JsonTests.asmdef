@@ -1,19 +1,19 @@
 {
-  "name": "RiseOn.Serializables.JsonTests",
-  "rootNamespace": "RiseOn.Serializables.JsonTests",
+  "name": "RiseOn.Serialization.JsonTests",
+  "rootNamespace": "RiseOn.Serialization.JsonTests",
   "references": [
-    "RiseOn.Serializables"
+    "RiseOn.Serialization"
   ],
   "includePlatforms": [],
   "defineConstraints": [
     "ODIN_INSPECTOR",
-    "SERIALIZABLES_SUPPORT_NEWTONSOFT"
+    "SERIALIZATION_SUPPORT_NEWTONSOFT"
   ],
   "versionDefines": [
     {
       "name": "com.unity.nuget.newtonsoft-json",
       "expression": "",
-      "define": "SERIALIZABLES_SUPPORT_NEWTONSOFT"
+      "define": "SERIALIZATION_SUPPORT_NEWTONSOFT"
     }
   ],
   "optionalUnityReferences": [

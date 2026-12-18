@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 
-namespace RiseOn.Serializables.Editor {
+namespace RiseOn.Serialization.Editor {
     internal static class SerTypeDisplay {
         internal static string Name(string identity, string namespaceName = null) {
             if (string.IsNullOrEmpty(identity)) return "Missing Type";

@@ -1,13 +1,13 @@
 ﻿using System.Collections;
 using System.Linq;
 using NUnit.Framework;
-using RiseOn.Utils.Editor.SearchWindow;
+using RiseOn.Core.Editor.SearchWindow;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.TestTools;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Serializables.Tests {
+namespace RiseOn.Serialization.Tests {
     [EditorResources]
     public sealed class SerObjectActivationTests {
         [UnityTest]
