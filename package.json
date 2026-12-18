@@ -1,16 +1,16 @@
 {
   "name": "com.riseon.serialization",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "displayName": "RiseOn Serialization",
   "description": "Odin drawers for serializable Unity object references, managed references, type identities, timestamps, and nullable inherited overrides.",
   "unity": "6000.7",
   "unityRelease": "0f1",
-  "documentationUrl": "https://github.com/riseongamestudio/Serialization/blob/v5.0.0/README.md",
+  "documentationUrl": "https://github.com/riseongamestudio/Serialization/blob/v5.0.1/README.md",
   "author": {
     "name": "RiseOn"
   },
   "dependencies": {
-    "com.riseon.core": "8.0.0"
+    "com.riseon.core": "8.0.1"
   },
   "repository": {
     "type": "git",

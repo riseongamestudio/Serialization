@@ -28,7 +28,7 @@
 
 ## Installation
 
-For a published version, merge the registries and dependency below into `Packages/manifest.json`. Confirm that Serialization 5.0.0 and Core 8.0.0 are served before choosing the registry route. Unity selects the longest matching scope; keep `com.riseon` on RiseOn.
+For a published version, merge the registries and dependency below into `Packages/manifest.json`. Confirm that Serialization 5.0.1 and Core 8.0.1 are served before choosing the registry route. Unity selects the longest matching scope; keep `com.riseon` on RiseOn.
 
 <!-- riseon:self-install -->
 ```json
@@ -54,7 +54,7 @@ For a published version, merge the registries and dependency below into `Package
     }
   ],
   "dependencies": {
-    "com.riseon.serialization": "5.0.0"
+    "com.riseon.serialization": "5.0.1"
   }
 }
 ```
@@ -62,7 +62,7 @@ For a published version, merge the registries and dependency below into `Package
 
 For Git installation, add `https://github.com/riseongamestudio/Serialization.git` in Package Manager. Provide Core 8.0.0 through the registry above or a matching local package.
 
-For local installation, place the source at a known path and use `"com.riseon.serialization": "file:D:/path/to/Serialization"`. Provide Core 8.0.0 locally or through the registry as well. Install Odin Inspector manually before importing either package.
+For local installation, place the source at a known path and use `"com.riseon.serialization": "file:D:/path/to/Serialization"`. Provide Core 8.0.1 locally or through the registry as well. Install Odin Inspector manually before importing either package.
 
 ## Quick start
 

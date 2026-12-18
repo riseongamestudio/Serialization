@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- Publish the Odin Inspector 4 gate migration and Core 8.0.1 dependency update.
+
 ## [5.0.0] - 2026-12-17
 
 - **Breaking:** Unity 6000.7.0f1 is now the minimum supported Editor version.
