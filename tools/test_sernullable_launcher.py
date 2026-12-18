@@ -39,7 +39,7 @@ class CaptureCallerTests(unittest.TestCase):
                 output, sandbox = root / 'output', root / 'sandbox'
                 version = sandbox / 'ProjectSettings/ProjectVersion.txt'
                 version.parent.mkdir(parents=True)
-                version.write_text('m_EditorVersion: 6000.3.19f1\n')
+                version.write_text('m_EditorVersion: 6000.7.0f1\n')
                 if capture_only:
                     copy = output / 'SandboxCopy/ProjectSettings/ProjectVersion.txt'
                     copy.parent.mkdir(parents=True)

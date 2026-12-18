@@ -47,7 +47,7 @@ PlayerSettings:
     Standalone: ODIN_INSPECTOR
     iPhone: ODIN_INSPECTOR
 ''', encoding='utf-8')
-    (settings / 'ProjectVersion.txt').write_text('m_EditorVersion: 6000.3.19f1\n', encoding='utf-8')
+    (settings / 'ProjectVersion.txt').write_text('m_EditorVersion: 6000.7.0f1\n', encoding='utf-8')
     manifest = {'dependencies': {
         'com.riseon.serialization': 'file:' + repo.as_posix(),
         'com.riseon.core': 'file:' + args.utils.resolve().as_posix(),
