@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Publish this patch with the corrected UPM release workflow pin.
+
 - Publish the Odin Inspector 4 gate migration with the refreshed release tooling pin.
 
 - Publish the Odin Inspector 4 gate migration and Core 8.0.1 dependency update.
