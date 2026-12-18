@@ -40,7 +40,7 @@
   Preserve GUID-based references.
 - Replace `SERIALIZABLES_SUPPORT_NEWTONSOFT` with
   `SERIALIZATION_SUPPORT_NEWTONSOFT` and rename pack-prefixed source-audit symbols
-  in custom harnesses. Dependency symbols such as `ODIN_INSPECTOR_4` are unchanged.
+  in custom harnesses. Dependency symbols such as `ODIN_INSPECTOR_4_1` are unchanged.
 - This major version provides no compatibility aliases, obsolete wrappers,
   serialized-type redirection or automatic migration.
 
@@ -342,13 +342,13 @@ Values of constructed types saved in the 3.0.1 format are not read by 3.0.2. The
 
 ### Fixed
 
-- Because the pack uses Odin itself, it has its own `RiseOn.Serialization.Requirements` assembly: missing Odin Inspector or the `ODIN_INSPECTOR_4` define on the selected platform produces an error explicitly stating that this pack needs Odin.
+- Because the pack uses Odin itself, it has its own `RiseOn.Serialization.Requirements` assembly: missing Odin Inspector or the `ODIN_INSPECTOR_4_1` define on the selected platform produces an error explicitly stating that this pack needs Odin.
 
 ## [1.0.1] - 2026-09-25
 
 ### Fixed
 
-- Odin-dependent assemblies add `defineConstraints: ODIN_INSPECTOR_4`: they are skipped without Odin, and `RiseOn.Core.Requirements` provides the explanatory error.
+- Odin-dependent assemblies add `defineConstraints: ODIN_INSPECTOR_4_1`: they are skipped without Odin, and `RiseOn.Core.Requirements` provides the explanatory error.
 
 - The minimum `com.riseon.core` dependency is 1.0.1.
 
