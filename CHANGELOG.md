@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [5.0.8] - 2026-12-18
+
 - Publish Serialization 5.0.7 with Odin Inspector 4.1 gates and Core 8.0.11.
 
 - Publish this patch with the full UPM tooling commit 1640fe3.
