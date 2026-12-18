@@ -43,9 +43,9 @@ PlayerSettings:
   companyName: RiseOn
   productName: Reference Policy Probe
   scriptingDefineSymbols:
-    Android: ODIN_INSPECTOR
-    Standalone: ODIN_INSPECTOR
-    iPhone: ODIN_INSPECTOR
+    Android: ODIN_INSPECTOR_4
+    Standalone: ODIN_INSPECTOR_4
+    iPhone: ODIN_INSPECTOR_4
 ''', encoding='utf-8')
     (settings / 'ProjectVersion.txt').write_text('m_EditorVersion: 6000.7.0f1\n', encoding='utf-8')
     manifest = {'dependencies': {
