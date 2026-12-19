@@ -114,3 +114,4 @@ Use the commands in `CONTRIBUTING.md`. The package never reflects over Unity, Od
 
 See [LICENSE.md](LICENSE.md).
 
+\nGit URL: `https://github.com/riseongamestudio/Serialization.git`.\nLocal directory: `file:D:/path/to/Serialization`.\n

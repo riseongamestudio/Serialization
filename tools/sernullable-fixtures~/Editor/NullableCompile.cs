@@ -1,4 +1,4 @@
-using System;
+\xef\xbb\xbfusing System;
 using System.IO;
 using System.Linq;
 using UnityEditor;
