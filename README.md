@@ -54,7 +54,7 @@ For a published version, merge the registries and dependency below into `Package
     }
   ],
   "dependencies": {
-    "com.riseon.serialization": "5.0.9"
+    "com.riseon.serialization": "5.0.10"
   }
 }
 ```
@@ -62,7 +62,7 @@ For a published version, merge the registries and dependency below into `Package
 
 For Git installation, add `https://github.com/riseongamestudio/Serialization.git` in Package Manager. Provide Core 8.0.11 through the registry above or a matching local package.
 
-For local installation, place the source at a known path and use `"com.riseon.serialization": "5.0.9"`. Provide Core 8.0.11 locally or through the registry as well. Install Odin Inspector manually before importing either package.
+For local installation, place the source at a known path and use `"com.riseon.serialization": "5.0.10"`. Provide Core 8.0.11 locally or through the registry as well. Install Odin Inspector manually before importing either package.
 
 ## Quick start
 
