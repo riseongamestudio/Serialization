@@ -1,4 +1,4 @@
-\xef\xbb\xbfusing System;
+﻿using System;
 using System.IO;
 using System.Linq;
 using RiseOn.Serialization;
