@@ -378,4 +378,3 @@ Values of constructed types saved in the 3.0.1 format are not read by 3.0.2. The
 - JSON converters for `SerRef<T>` (without the `value` wrapper), `SerMoment` (a bare millisecond number) and `EnumMap<TKey, TValue>` (an entry array readable after enum changes) activate automatically when the project has `com.unity.nuget.newtonsoft-json`.
 
 - Odin drawers for the types above.
-
