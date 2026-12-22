@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [5.1.0] - 2026-12-23
 
 - `SerObject` throws `ArgumentException` for a value that is not a Unity object instead of storing null.
 
