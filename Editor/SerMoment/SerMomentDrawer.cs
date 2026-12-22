@@ -111,6 +111,32 @@ namespace RiseOn.Serialization.Editor {
                         Mathf.Clamp(millisecond, 0, 999),
                         DateTimeKind.Utc));
                 }
+
+                // Strict, culture-independent input; invalid text never normalizes or overwrites the stored value.
+                static bool TrySetTime(SerMoment original, string text, out SerMoment result) {
+                    result = original;
+                    if (text == null || text.Length != 5 || text[2] != ':') return false;
+                    if (!Digit(text[0]) || !Digit(text[1]) || !Digit(text[3]) || !Digit(text[4])) return false;
+                    var hour = (text[0] - '0') * 10 + text[1] - '0';
+                    var minute = (text[3] - '0') * 10 + text[4] - '0';
+                    if (hour > 23 || minute > 59) return false;
+                    var utc = (original >= SerMoment.MinValue && original <= SerMoment.MaxValue ? original : SerMoment.UnixEpoch).Utc;
+                    result = new SerMoment(new DateTime(utc.Year, utc.Month, utc.Day, hour, minute, utc.Second, utc.Millisecond, DateTimeKind.Utc));
+                    return true;
+                    static bool Digit(char value) => value >= '0' && value <= '9';
+                }
+
+                static bool HasMixedTimes(SerMomentDrawer context) {
+                    var values = context.ValueEntry.Values;
+                    string first = null;
+                    for (var i = 0; i < values.Count; i++) {
+                        var value = values[i];
+                        var time = value >= SerMoment.MinValue && value <= SerMoment.MaxValue ? value.ToString("HH:mm") : "Invalid";
+                        if (i == 0) first = time;
+                        else if (time != first) return true;
+                    }
+                    return false;
+                }
             }
 
             static bool IsValid(SerMoment moment) {
@@ -125,32 +151,6 @@ namespace RiseOn.Serialization.Editor {
 
                 return false;
             }
-        }
-
-        // Strict, culture-independent input; invalid text never normalizes or overwrites the stored value.
-        internal static bool TrySetTime(SerMoment original, string text, out SerMoment result) {
-            result = original;
-            if (text == null || text.Length != 5 || text[2] != ':') return false;
-            if (!Digit(text[0]) || !Digit(text[1]) || !Digit(text[3]) || !Digit(text[4])) return false;
-            var hour = (text[0] - '0') * 10 + text[1] - '0';
-            var minute = (text[3] - '0') * 10 + text[4] - '0';
-            if (hour > 23 || minute > 59) return false;
-            var utc = (original >= SerMoment.MinValue && original <= SerMoment.MaxValue ? original : SerMoment.UnixEpoch).Utc;
-            result = new SerMoment(new DateTime(utc.Year, utc.Month, utc.Day, hour, minute, utc.Second, utc.Millisecond, DateTimeKind.Utc));
-            return true;
-            static bool Digit(char value) => value >= '0' && value <= '9';
-        }
-
-        private static bool HasMixedTimes(SerMomentDrawer context) {
-            var values = context.ValueEntry.Values;
-            string first = null;
-            for (var i = 0; i < values.Count; i++) {
-                var value = values[i];
-                var time = value >= SerMoment.MinValue && value <= SerMoment.MaxValue ? value.ToString("HH:mm") : "Invalid";
-                if (i == 0) first = time;
-                else if (time != first) return true;
-            }
-            return false;
         }
 
         void IDefinesGenericMenuItems.PopulateGenericMenu(InspectorProperty property, GenericMenu genericMenu) {
