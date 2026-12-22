@@ -21,8 +21,8 @@ def main():
     from riseon.unity_process import run_unity
     repo = Path(__file__).resolve().parents[1]
     output = args.workdir.resolve()
-    if not output.is_relative_to(Path('D:/Temp').resolve()):
-        parser.error('--workdir must be under D:/Temp')
+    if output.is_relative_to(repo):
+        parser.error('--workdir must be outside the repository')
     project = output / 'UnityTest'
     assets = project / 'Assets'
     settings = project / 'ProjectSettings'
