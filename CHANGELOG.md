@@ -3,9 +3,6 @@
 ## [5.1.0] - 2026-12-23
 
 - `SerObject` throws `ArgumentException` for a value that is not a Unity object instead of storing null.
-
-## Unreleased
-
 - Consolidate documentation in English, retain the local-install example, and remove the Vietnamese guide and its links.
 
 ## [5.0.13] - 2026-12-19
