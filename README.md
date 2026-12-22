@@ -17,39 +17,22 @@
 
 ## Requirements
 
-| Dependency | How to provide it | Purpose |
-| --- | --- | --- |
-| Unity 6000.7.0f1 or later | Install a supported Unity Editor. | Unity serialization and Inspector integration. |
-| Odin Inspector | Install the licensed package manually before importing this package. | Inspector drawers and managed-reference editing; required even in projects using runtime wrappers only. |
-| `com.riseon.core` 8.0.11 | Declared in `package.json`; provide it from the RiseOn registry or a matching local package. | Shared runtime attributes and public Editor controls. |
-| `com.unity.nuget.newtonsoft-json` 3.2.2 (optional) | Add this Unity package when JSON converters are needed. | Enables the optional `SERIALIZATION_SUPPORT_NEWTONSOFT` converters. |
+| Dependency | Installation | Purpose |
+|---|---|---|
+| Unity 6000.7.0f1 or newer | Unity Hub | Editor and builds |
+| [Odin Inspector](https://odininspector.com) 4.1 | By hand from the Asset Store, before this package | Drawers and managed reference editing; required even for runtime wrappers only |
+| `com.riseon.core` | Automatic, RiseOn registry | Shared attributes and Editor controls |
+| `com.unity.nuget.newtonsoft-json` | Optional, add it yourself | Turns on the `SERIALIZATION_SUPPORT_NEWTONSOFT` converters |
 
 ## Installation
 
-For a published version, merge the registries and dependency below into `Packages/manifest.json`. Confirm that Serialization 5.0.7 and Core 8.0.11 are served before choosing the registry route. Unity selects the longest matching scope; keep `com.riseon` on RiseOn.
+Install Odin Inspector first. Then add this to `Packages/manifest.json`. Keep the registries and packages the project already has.
 
 <!-- riseon:self-install -->
 ```json
 {
   "scopedRegistries": [
-    {
-      "name": "RiseOn",
-      "url": "https://upm.riseongamestudio.com",
-      "scopes": [
-        "com.riseon",
-        "com.google.firebase",
-        "appsflyer-unity-plugin"
-      ]
-    },
-    {
-      "name": "OpenUPM",
-      "url": "https://package.openupm.com",
-      "scopes": [
-        "com.cysharp",
-        "com.annulusgames",
-        "com.google"
-      ]
-    }
+    { "name": "RiseOn", "url": "https://upm.riseongamestudio.com", "scopes": ["com.riseon"] }
   ],
   "dependencies": {
     "com.riseon.serialization": "5.0.13"
@@ -58,9 +41,9 @@ For a published version, merge the registries and dependency below into `Package
 ```
 <!-- /riseon:self-install -->
 
-For Git installation, add `https://github.com/riseongamestudio/Serialization.git` in Package Manager. Provide Core 8.0.11 through the registry above or a matching local package.
+Git: in Package Manager, choose **Add package from git URL** and enter `https://github.com/riseongamestudio/Serialization.git`. Keep the registries above: the dependencies come from them.
 
-For local installation, place the source at a known path and use `"com.riseon.serialization": "file:D:/path/to/Serialization"`. Provide Core 8.0.11 locally or through the registry as well. Install Odin Inspector manually before importing either package.
+Local: set the dependency to a `file:` path, `"com.riseon.serialization": "file:D:/path/to/Serialization"`. Keep the registries above: the dependencies come from them.
 
 ## Quick start
 
