@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- `SerObject` throws `ArgumentException` for a value that is not a Unity object instead of storing null.
+
 ## Unreleased
 
 - Consolidate documentation in English, retain the local-install example, and remove the Vietnamese guide and its links.

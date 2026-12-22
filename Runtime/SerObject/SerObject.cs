@@ -19,7 +19,9 @@ namespace RiseOn.Serialization {
         public TValue Value => value == null ? null : value as TValue;
         public bool IsNull => value == null || value is not TValue;
 
+        /// <exception cref="ArgumentException"><paramref name="value"/> is not a Unity object, which is all this can hold.</exception>
         public SerObject(TValue value) {
+            if (value != null && value is not Object) throw new ArgumentException($"{value.GetType().Name} is not a UnityEngine.Object.", nameof(value));
             this.value = value as Object;
         }
 
@@ -27,7 +29,7 @@ namespace RiseOn.Serialization {
         public override int GetHashCode() => IsNull ? 0 : value.GetHashCode();
 
         public bool Equals(SerObject<TValue> other) => IsNull ? other.IsNull : value == other.value;
-        public bool Equals(TValue other) => Equals(new SerObject<TValue>(other));
+        public bool Equals(TValue other) => other is Object item ? value == item : other == null && IsNull;
 
         public override bool Equals(object obj) => obj is SerObject<TValue> other && Equals(other);
 

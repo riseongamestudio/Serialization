@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using NUnit.Framework;
+using RiseOn.Serialization;
 using RiseOn.Serialization.Editor;
 using Sirenix.OdinInspector;
 using Sirenix.OdinInspector.Editor;
@@ -12,6 +13,12 @@ using Object = UnityEngine.Object;
 namespace RiseOn.Serialization.Tests {
     [EditorResources]
     public class SerNullableTests {
+        [Test]
+        public void SerObjectRejectsAPlainObject() {
+            Assert.Throws<ArgumentException>(() => new SerObject<object>(new object()));
+            Assert.That(new SerObject<object>(null).IsNull);
+        }
+
         [TestCase(0)]
         [TestCase(1)]
         [TestCase(2)]
